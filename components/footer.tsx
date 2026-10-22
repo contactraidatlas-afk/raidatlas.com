@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Phone, Mail, MapPin, Clock, Facebook, Instagram, MessageCircle, Star, Shield, Award } from "lucide-react"
+import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react"
 import Image from "next/image"
 
 export default function Footer() {
@@ -11,12 +11,13 @@ export default function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-1 space-y-6">
             <div className="flex items-center space-x-3">
-              <Image 
-                src="/logo.svg" 
-                alt="Raid Atlas Logo" 
-                width={64} 
-                height={64} 
-                className="h-16 w-16 object-contain" 
+              <Image
+                src="/logo.png"
+                alt="Raid Atlas Logo"
+                width={64}
+                height={64}
+                sizes="64px"
+                className="h-16 w-16 object-contain"
               />
               <div>
                 <h3 className="text-xl font-bold text-foreground">RAID ATLAS</h3>
@@ -24,46 +25,10 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Découvrez les aventures les plus palpitantes du Maroc avec Raid Atlas. Des expéditions en montagne aux raids désertiques, 
-              nous offrons des expériences de plein air premium avec des guides professionnels et un équipement de qualité supérieure.
+              Raids quad et buggy au Maroc depuis Marrakech : désert d’Agafay, Atlas et circuits de plusieurs jours dans le sud.
             </p>
-            
-            {/* Trust Indicators */}
-            <div className="flex items-center space-x-4 text-xs text-muted-foreground">
-              <div className="flex items-center space-x-1">
-                <Star className="h-4 w-4 text-yellow-500 fill-current" />
-                <span>Note 4.9/5</span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <Shield className="h-4 w-4 text-primary" />
-                <span>Agréé</span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <Award className="h-4 w-4 text-primary" />
-                <span>Certifié</span>
-              </div>
-            </div>
 
-            {/* Social Links */}
             <div className="flex space-x-3">
-              <Link
-                href="#"
-                className="p-2 rounded-lg bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300"
-                aria-label="Facebook"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Facebook className="h-5 w-5" />
-              </Link>
-              <Link
-                href="#"
-                className="p-2 rounded-lg bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300"
-                aria-label="Instagram"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Instagram className="h-5 w-5" />
-              </Link>
               <Link
                 href="https://wa.me/+212601921044"
                 className="p-2 rounded-lg bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all duration-300"
@@ -125,6 +90,21 @@ export default function Footer() {
                   Raid Quad 3 Jours
                 </Link>
               </li>
+              <li>
+                <Link href="/activities/raid-quad-5-jours-4-nuits-ouarzazate-chegaga-agafay" className="text-muted-foreground hover:text-primary transition-all duration-300 hover:translate-x-1 inline-block">
+                  Raid Quad 5 Jours
+                </Link>
+              </li>
+              <li>
+                <Link href="/activities/raid-buggy-5-jours-4-nuits-ouarzazate-chegaga-agafay" className="text-muted-foreground hover:text-primary transition-all duration-300 hover:translate-x-1 inline-block">
+                  Raid Buggy 5 Jours
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="text-muted-foreground hover:text-primary transition-all duration-300 hover:translate-x-1 inline-block">
+                  Guides et conseils
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -174,10 +154,9 @@ export default function Footer() {
                   <Clock className="h-4 w-4 text-primary" />
                 </div>
                 <div>
-                  <p className="font-medium text-foreground">Disponibilité</p>
+                  <p className="font-medium text-foreground">Contact</p>
                   <span className="text-muted-foreground">
-                    Quotidiennement : 7h00 - 21h00<br />
-                    <span className="text-primary font-medium">Support d'Urgence 24h/24, 7j/7</span>
+                    Téléphone, WhatsApp et email
                   </span>
                 </div>
               </div>
@@ -195,7 +174,7 @@ export default function Footer() {
             <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 text-sm text-muted-foreground">
               <p>© {new Date().getFullYear()} Raid Atlas. Tous droits réservés.</p>
               <div className="hidden sm:block w-px h-4 bg-border"></div>
-              <p>Fournisseur Agré de Sports d'Aventure</p>
+              <p>Raids quad et buggy à Marrakech</p>
             </div>
 
             {/* Quick Contact */}

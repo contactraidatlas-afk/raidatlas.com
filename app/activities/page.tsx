@@ -2,11 +2,8 @@
 import { Navigation } from "@/components/navigation"
 import { StickyButtons } from "@/components/sticky-buttons"
 import { ActivityCard } from "@/components/activity-card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Star, Users, Clock, MapPin, Filter } from "lucide-react"
+import { Users, Clock, MapPin } from "lucide-react"
 import { motion } from "framer-motion"
-import { useState } from "react"
 import allActivities from "@/data/activities.json"
 
 type Activity = {
@@ -22,6 +19,7 @@ type Activity = {
   heroImage: string
   highlights: string[]
   featured?: boolean
+  type?: string
 }
 
 const fallbackActivityImages = [
@@ -34,28 +32,26 @@ const fallbackActivityImages = [
 ]
 
 export default function ActivitiesPage() {
-    const [selectedFilter, setSelectedFilter] = useState("all")
-    
-    const activitiesData: Activity[] = (allActivities as any[]).map((a: any, idx: number) => ({
-      id: a.id,
-      slug: a.slug ?? a.id,
-      title: a.title,
-      shortDescription: a.shortDescription,
-      price: a.price,
-      duration: a.duration,
-      rating: a.rating,
-      reviewCount: a.reviewCount,
-      srcImage: (a as any).srcImage ?? fallbackActivityImages[idx % fallbackActivityImages.length],
-      heroImage: a.title,
-      highlights: a.highlights ?? [],
-      featured: a.featured ?? false,
-    }))
+    const activitiesData: Activity[] = (allActivities as Array<Record<string, unknown> & { id: string; title: string; shortDescription: string; price: string; duration: string }>).map(
+      (a, idx) => ({
+        id: a.id,
+        slug: (a.slug as string | undefined) ?? a.id,
+        title: a.title,
+        shortDescription: a.shortDescription,
+        price: a.price,
+        duration: a.duration,
+        rating: (a.rating as string | undefined) ?? "",
+        reviewCount: (a.reviewCount as string | undefined) ?? "",
+        srcImage: (a.srcImage as string | undefined) ?? fallbackActivityImages[idx % fallbackActivityImages.length],
+        heroImage: a.title,
+        highlights: (a.highlights as string[] | undefined) ?? [],
+        featured: (a.featured as boolean | undefined) ?? false,
+        type: a.type as string | undefined,
+      }),
+    )
 
-    const filteredActivities = selectedFilter === "all" 
-      ? activitiesData 
-      : selectedFilter === "featured" 
-      ? activitiesData.filter(a => a.featured)
-      : activitiesData
+    const quadActivities = activitiesData.filter((activity) => activity.type === "Quad")
+    const buggyActivities = activitiesData.filter((activity) => activity.type === "Buggy")
 
     return (
 		<div className="min-h-screen">
@@ -83,7 +79,7 @@ export default function ActivitiesPage() {
 					>
 						<div className="inline-flex items-center space-x-2 bg-primary/10 text-primary rounded-full px-6 py-2 mb-8">
 							<div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-							<span className="text-sm font-medium uppercase tracking-wider">Toutes les Aventures</span>
+							<span className="text-sm font-medium uppercase tracking-wider">Tous les raids</span>
 						</div>
 					</motion.div>
 					
@@ -93,7 +89,7 @@ export default function ActivitiesPage() {
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ delay: 0.5, duration: 0.8 }}
 					>
-						Aventures de l'Atlas
+						Raids quad et buggy au Maroc
 					</motion.h1>
 					
 					<motion.p 
@@ -102,9 +98,25 @@ export default function ActivitiesPage() {
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ delay: 0.7, duration: 0.8 }}
 					>
-						Découvrez les paysages les plus spectaculaires du Maroc à travers nos expériences d'aventure premium. 
-						Des expéditions en montagne de l'Atlas aux raids désertiques, chaque voyage est conçu pour un maximum de sensations fortes et de sécurité.
+						Raids quad et buggy au Maroc, de 1 à 5 jours, au départ de Marrakech : journée à Agafay,
+						itinéraires dans l’Atlas, ou sud (Zagora, Chegaga) selon la formule. Comparez le véhicule et
+						l’itinéraire, puis demandez un devis.
 					</motion.p>
+
+					<nav aria-label="Aller aux raids par véhicule" className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+						<a
+							href="#raids-quad"
+							className="inline-flex items-center justify-center rounded-full border border-primary/30 bg-background/80 px-6 py-3 text-sm font-medium text-foreground hover:border-primary hover:bg-primary/5 transition-colors"
+						>
+							Raids quad
+						</a>
+						<a
+							href="#raids-buggy"
+							className="inline-flex items-center justify-center rounded-full border border-primary/30 bg-background/80 px-6 py-3 text-sm font-medium text-foreground hover:border-primary hover:bg-primary/5 transition-colors"
+						>
+							Raids buggy
+						</a>
+					</nav>
 
 					{/* Stats */}
 					<motion.div 
@@ -114,117 +126,84 @@ export default function ActivitiesPage() {
 						transition={{ delay: 1, duration: 0.8 }}
 					>
 						<div className="flex items-center space-x-2">
-							<Star className="h-5 w-5 text-yellow-500 fill-current" />
-							<span className="font-medium">4.9/5 Note Moyenne</span>
+							<MapPin className="h-5 w-5 text-primary" />
+							<span className="font-medium">Départ Marrakech</span>
+						</div>
+						<div className="hidden sm:block w-px h-4 bg-border"></div>
+						<div className="flex items-center space-x-2">
+							<Clock className="h-5 w-5 text-primary" />
+							<span className="font-medium">1 à 5 jours</span>
 						</div>
 						<div className="hidden sm:block w-px h-4 bg-border"></div>
 						<div className="flex items-center space-x-2">
 							<Users className="h-5 w-5 text-primary" />
-							<span className="font-medium">10 000+ Aventuriers Heureux</span>
-						</div>
-						<div className="hidden sm:block w-px h-4 bg-border"></div>
-						<div className="flex items-center space-x-2">
-							<MapPin className="h-5 w-5 text-primary" />
-							<span className="font-medium">Premier Fournisseur du Maroc</span>
+							<span className="font-medium">Quad ou buggy</span>
 						</div>
 					</motion.div>
 				</div>
 			</motion.section>
-			{/* Filter Section */}
-			{/* <section className="py-8 bg-muted/30">
-				<div className="container mx-auto px-4">
-					<motion.div 
-						className="flex flex-col sm:flex-row items-center justify-between gap-6"
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						transition={{ duration: 0.6 }}
-					>
-						<div className="flex items-center space-x-2">
-							<Filter className="h-5 w-5 text-muted-foreground" />
-							<span className="text-sm font-medium text-muted-foreground">Filtrer les Aventures :</span>
-						</div>
-						<div className="flex items-center space-x-3">
-							{[
-								{ id: "all", label: "Toutes les Aventures", count: activitiesData.length },
-								{ id: "featured", label: "En Vedette", count: activitiesData.filter(a => a.featured).length },
-							].map((filter) => (
-								<Button
-									key={filter.id}
-									variant={selectedFilter === filter.id ? "default" : "outline"}
-									size="sm"
-									onClick={() => setSelectedFilter(filter.id)}
-									className={`transition-all duration-300 ${
-										selectedFilter === filter.id 
-											? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg" 
-											: "hover:bg-primary/5 hover:border-primary/20"
-									}`}
+
+			<section className="py-20 bg-gradient-to-br from-background to-muted/10">
+				<div className="container mx-auto px-4 space-y-20">
+					<div id="raids-quad" className="scroll-mt-28">
+						<motion.div 
+							className="text-center mb-12"
+							initial={{ opacity: 0, y: 20 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true }}
+							transition={{ duration: 0.8 }}
+						>
+							<h2 className="text-3xl sm:text-4xl font-bold mb-4 text-foreground">
+								Raids quad
+							</h2>
+							<p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+								Du raid quad d’une journée à Agafay aux circuits de plusieurs jours dans l’Atlas, jusqu’au sud (Zagora, Chegaga).
+							</p>
+						</motion.div>
+						<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+							{quadActivities.map((activity, index) => (
+								<motion.div
+									key={activity.id}
+									initial={{ opacity: 0, y: 30 }}
+									whileInView={{ opacity: 1, y: 0 }}
+									viewport={{ once: true }}
+									transition={{ delay: index * 0.1, duration: 0.6 }}
 								>
-									{filter.label}
-									<Badge variant="secondary" className="ml-2 text-xs">
-										{filter.count}
-									</Badge>
-								</Button>
+									<ActivityCard activity={activity} index={index} />
+								</motion.div>
 							))}
 						</div>
-					</motion.div>
-				</div>
-			</section> */}
-
-			{/* Enhanced Activities Grid */}
-			<section className="py-20 bg-gradient-to-br from-background to-muted/10">
-				<div className="container mx-auto px-4">
-					<motion.div 
-						className="text-center mb-16"
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						transition={{ duration: 0.8 }}
-					>
-						<h2 className="text-3xl sm:text-4xl font-bold mb-4 text-foreground">
-							Choisissez Votre Aventure
-						</h2>
-						<p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-							Chaque expérience est soigneusement conçue pour mettre en valeur la beauté naturelle du Maroc tout en assurant votre sécurité et votre plaisir.
-						</p>
-					</motion.div>
-
-					<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-						{filteredActivities.map((activity: Activity, index: number) => (
-			      <motion.div
-			        key={activity.id}
-			        initial={{ opacity: 0, y: 30 }}
-			        whileInView={{ opacity: 1, y: 0 }}
-			        viewport={{ once: true }}
-			        transition={{ delay: index * 0.1, duration: 0.6 }}
-			      >
-			        <ActivityCard activity={activity} index={index} />
-			      </motion.div>
-			    ))}
 					</div>
 
-					{/* No Results Message */}
-					{filteredActivities.length === 0 && (
+					<div id="raids-buggy" className="scroll-mt-28">
 						<motion.div 
-							className="text-center py-16"
-							initial={{ opacity: 0 }}
-							animate={{ opacity: 1 }}
-							transition={{ duration: 0.5 }}
+							className="text-center mb-12"
+							initial={{ opacity: 0, y: 20 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true }}
+							transition={{ duration: 0.8 }}
 						>
-							<div className="max-w-md mx-auto">
-								<div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
-									<MapPin className="h-8 w-8 text-muted-foreground" />
-								</div>
-								<h3 className="text-xl font-semibold mb-2">Aucune Aventure Trouvée</h3>
-								<p className="text-muted-foreground mb-6">
-									Essayez d'ajuster vos filtres pour découvrir d'autres expériences incroyables.
-								</p>
-								<Button onClick={() => setSelectedFilter("all")} variant="outline">
-									Afficher Toutes les Aventures
-								</Button>
-							</div>
+							<h2 className="text-3xl sm:text-4xl font-bold mb-4 text-foreground">
+								Raids buggy
+							</h2>
+							<p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+								Mêmes familles de circuits, en buggy : journée à Agafay, raid dans l’Atlas, extension vers Ounagha, ou 5 jours vers Zagora et Chegaga.
+							</p>
 						</motion.div>
-					)}
+						<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+							{buggyActivities.map((activity, index) => (
+								<motion.div
+									key={activity.id}
+									initial={{ opacity: 0, y: 30 }}
+									whileInView={{ opacity: 1, y: 0 }}
+									viewport={{ once: true }}
+									transition={{ delay: index * 0.1, duration: 0.6 }}
+								>
+									<ActivityCard activity={activity} index={index} />
+								</motion.div>
+							))}
+						</div>
+					</div>
 				</div>
 			</section>
 

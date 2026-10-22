@@ -1,20 +1,13 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "À Propos de Raid Atlas - Aventures Désertiques Authentiques",
+  title: "À propos",
   description:
-    "Découvrez l'histoire de Raid Atlas. Nous offrons des aventures désertiques authentiques au Maroc depuis des années. Guides professionnels, équipement premium, sécurité garantie.",
-  keywords: [
-    "Raid Atlas",
-    "aventures Maroc",
-    "guides professionnels",
-    "expérience désertique",
-    "quad Maroc",
-  ],
+    "Raid Atlas organise des raids quad et buggy au départ de Marrakech, dans le désert d’Agafay, l’Atlas et le sud marocain.",
   openGraph: {
-    title: "À Propos de Raid Atlas",
+    title: "À propos de Raid Atlas",
     description:
-      "Découvrez l'histoire de Raid Atlas et nos aventures désertiques authentiques au Maroc.",
+      "Raids quad et buggy au Maroc depuis Marrakech : Agafay, Atlas et circuits de plusieurs jours.",
     type: "website",
   },
   alternates: {

@@ -10,6 +10,7 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
+    "seoDescription": "Excursion quad à Marrakech : désert d’Agafay, villages berbères, déjeuner au lac Lalla Takerkoust et plateau du Kik. Transfert et guide inclus. Devis sur demande.",
     "shortDescription": "Une journée complète en quad depuis Marrakech : désert d’Agafay, villages berbères, lac Lalla Takerkoust et plateau du Kik.",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772561830/15_uobyxy.jpg",
     "gallery": [
@@ -313,9 +314,136 @@
     "description": "Raid prolongé mélangeant haute montagne et côte Atlantique : le confort d’hébergements montagnards et la surprise d’une nuit près de la mer (Ounagha/zone Essaouira)."
   },
   {
+    "id": "quad-5-jours",
+    "slug": "raid-quad-5-jours-4-nuits-ouarzazate-chegaga-agafay",
+    "title": "Raid Quad 5 Jours : Zagora, Chegaga et Agafay",
+    "duration": "5 jours",
+    "nights": "4 nuits",
+    "type": "Quad",
+    "difficulty": "Niveau 2–3",
+    "startLocation": "Marrakech",
+    "endLocation": "Marrakech",
+    "price": "Sur demande",
+    "seoDescription": "Raid quad de 5 jours : Zagora, dunes d’Erg Chegaga et retour à Agafay. Transfert inclus Marrakech → Ouarzazate, où commencent les étapes en quad. Vols et nuits à Marrakech non inclus.",
+    "shortDescription": "Grand raid du sud en quad : Ouarzazate, vallée du Drâa, Zagora, Erg Lihoudi, Erg Chegaga, Lac Iriki, Taliouine, puis retour par le Haut Atlas jusqu’au désert d’Agafay.",
+    "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686779/be1075e9-a95a-4ebd-b593-3ac168f970ae_xhjngp.jpg",
+    "gallery": [
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686779/be1075e9-a95a-4ebd-b593-3ac168f970ae_xhjngp.jpg",
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686783/024245a3-8ece-45bf-819b-f61725b4ec0d_dyhdrx.jpg",
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686777/4692988b-7c0e-41ca-a496-01f198cf3c7e_yd8nhi.jpg",
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686785/d914542c-cd7d-4b41-b1be-c07c9ce9b6e5_neawnv.jpg",
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686776/aac5595d-cdd9-48df-9f42-fe876fb0663c_kb5dmt.jpg",
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686794/34ed6ed2-493d-45a6-a50c-7a0cbadf19f6_gjlqww.jpg",
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686787/920a6bb2-aa23-4a3b-93d0-f28e6f5314ef_n6fp89.jpg",
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686780/1ee923aa-bdd2-4dfe-af4e-70eb5a708251_uzg7un.jpg"
+    ],
+    "program": [
+      {
+        "day": "Jour 1",
+        "title": "Ouarzazate → Agdz → Zagora",
+        "distance": "165 km",
+        "details": [
+          "Petit-déjeuner à Ouarzazate, puis briefing général.",
+          "Présentation des quads, consignes de sécurité et prise en main avant le départ sur piste.",
+          "Ouarzazate → Agdz (environ 70 km) : descente vers la vallée du Drâa.",
+          "Agdz → Zagora (environ 95 km) : découverte progressive de la grande vallée du Drâa, palmeraies, villages en terre et paysages désertiques.",
+          "Déjeuner en route.",
+          "Arrivée à Zagora. Temps libre pour découvrir la ville et son souk.",
+          "Dîner et nuit à Zagora (hôtel, riad ou gîte)."
+        ]
+      },
+      {
+        "day": "Jour 2",
+        "title": "Zagora → M’Hamid → Erg Lihoudi",
+        "distance": "155 km",
+        "details": [
+          "Petit-déjeuner puis départ de Zagora en direction du sud.",
+          "Zagora → M’Hamid (environ 95 km) : dernière grande zone habitée avant l’entrée dans les espaces désertiques.",
+          "M’Hamid → Erg Lihoudi (environ 60 km selon le tracé) : passage progressif de la route aux pistes désertiques. Les dunes apparaissent peu à peu.",
+          "Installation du bivouac à Erg Lihoudi.",
+          "Temps libre : balade dans les dunes, photos, coucher de soleil et découverte du campement.",
+          "Soirée autour du feu, dîner traditionnel et nuit en bivouac."
+        ]
+      },
+      {
+        "day": "Jour 3",
+        "title": "Erg Lihoudi → Erg Chegaga → Lac Iriki → Foum Zguid",
+        "distance": "170 km",
+        "details": [
+          "Grande journée du raid. Petit-déjeuner au bivouac puis départ sur les pistes vers Erg Chegaga.",
+          "Erg Lihoudi → Erg Chegaga (environ 60 à 70 km de piste) : traversée du désert et arrivée dans la grande zone dunaire de Chegaga.",
+          "Pause dans les dunes : photos, promenade et découverte d’Erg Chegaga en quad.",
+          "Erg Chegaga → Lac Iriki (environ 40 à 50 km de piste) : traversée de paysages désertiques en direction du lac.",
+          "Lac Iriki → Foum Zguid (environ 50 km de piste). Le Lac Iriki fait partie du parc national d’Iriqui. Les distances exactes varient selon les pistes et l’état du terrain.",
+          "Déjeuner pique-nique en route.",
+          "Arrivée à Foum Zguid en fin de journée.",
+          "Dîner et nuit en hôtel, gîte ou bivouac. Douche obligatoire."
+        ]
+      },
+      {
+        "day": "Jour 4",
+        "title": "Foum Zguid → Tissint → Taliouine",
+        "distance": "185 km",
+        "details": [
+          "Petit-déjeuner. Sortie du désert et entrée dans les paysages de l’Anti-Atlas.",
+          "Foum Zguid → Tissint (environ 75 km) : paysages montagneux et désertiques.",
+          "Tissint → Taliouine (environ 110 km) : continuation à travers l’Anti-Atlas.",
+          "Déjeuner en route.",
+          "Arrivée à Taliouine, connue pour sa production de safran. Selon les horaires, possibilité de visiter une coopérative locale et de découvrir les produits du terroir.",
+          "Dîner et nuit en hôtel, riad ou gîte. Douche obligatoire."
+        ]
+      },
+      {
+        "day": "Jour 5",
+        "title": "Taliouine → Désert d’Agafay",
+        "distance": "220 km",
+        "details": [
+          "Dernière journée du raid en quad. Petit-déjeuner puis départ de Taliouine vers Ouzioua et la vallée d’Ouneine, à travers les paysages sauvages du Haut Atlas et les villages berbères traditionnels.",
+          "Continuation vers Ijoukak puis Ouirgane, entre pistes montagneuses, vallées et panoramas authentiques.",
+          "Déjeuner pique-nique en cours de route, selon le rythme du groupe et l’avancement du parcours.",
+          "L’après-midi, passage par le plateau du Kik, avec de magnifiques vues sur le Haut Atlas, puis direction le lac de Lalla Takerkoust et les paysages rocailleux du désert d’Agafay.",
+          "Arrivée à Agafay en fin de journée, restitution des quads et fin du raid.",
+          "Transfert retour vers Marrakech."
+        ]
+      }
+    ],
+    "highlights": [
+      "5 jours de raid à travers le sud marocain, de Ouarzazate jusqu’à Agafay.",
+      "Vallée du Drâa, Zagora, M’Hamid et nuit en bivouac à Erg Lihoudi.",
+      "Grande journée dunes : Erg Chegaga, Lac Iriki et parc national d’Iriqui.",
+      "Traversée de l’Anti-Atlas et étape à Taliouine, capitale du safran.",
+      "Finale spectaculaire par le Haut Atlas jusqu’au désert d’Agafay."
+    ],
+    "included": [
+      "Transfert Marrakech → Ouarzazate (minibus, col du Tizi n’Tichka et visite d’Aït Ben Haddou).",
+      "Quad, carburant et assistance mécanique.",
+      "Équipements complets : casque, masque, gants.",
+      "Guides professionnels expérimentés.",
+      "4 nuits : Zagora, bivouac à Erg Lihoudi, Foum Zguid et Taliouine.",
+      "Petits-déjeuners, déjeuners et dîners pendant le raid.",
+      "Transfert retour Agafay → Marrakech."
+    ],
+    "notIncluded": [
+      "Vols aériens",
+      "Nuits à Marrakech avant ou après le raid",
+      "Boissons hors repas",
+      "Assurances personnelles",
+      "Pourboires"
+    ],
+    "practicalInfo": [
+      "Le raid démarre à Ouarzazate. Le transfert depuis Marrakech est inclus.",
+      "Niveau 2–3 : expérience du quad et bonne condition physique recommandées.",
+      "Une nuit en bivouac dans les dunes (Erg Lihoudi).",
+      "Bagage léger conseillé pour les étapes désertiques.",
+      "Âge minimum conducteur : 16 ans.",
+      "Minimum 2 quads."
+    ],
+    "description": "Ce raid quad de 5 jours traverse le grand sud marocain : transfert inclus de Marrakech à Ouarzazate, puis étapes en quad vers Agdz, Zagora, M’Hamid, Erg Lihoudi, Erg Chegaga, Lac Iriki, Foum Zguid, Taliouine et le désert d’Agafay. Les étapes motorisées commencent à Ouarzazate. Les vols, les nuits à Marrakech avant ou après le raid, les assurances personnelles, les boissons hors repas et les pourboires ne sont pas inclus. Tarif sur demande."
+  },
+  {
     "id": "buggy-1-jour",
     "slug": "raid-buggy-1-jour",
-    "title": "Raid Buggy 1 Jour",
+    "title": "Raid Buggy 1 Jour à Agafay depuis Marrakech",
     "duration": "1 jour (sans nuitée)",
     "nights": "0",
     "type": "Buggy",
@@ -323,7 +451,8 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
-    "shortDescription": "Journée buggy : confort et exploration entre Agafay et Plateau du Kik — déjeuner au lac.",
+    "seoDescription": "Excursion buggy à Marrakech : désert d’Agafay, déjeuner au lac Lalla Takerkoust et plateau du Kik. Transfert et guide inclus. Devis sur demande.",
+    "shortDescription": "Journée en buggy depuis Marrakech : désert d’Agafay, déjeuner au lac Lalla Takerkoust et plateau du Kik, puis retour à Marrakech le soir.",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552607/1_v8o6jo.jpg",
     "gallery": [
       "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552607/1_v8o6jo.jpg",
@@ -346,10 +475,10 @@
       }
     ],
     "highlights": [
-      "Confort et stabilité du buggy",
-      "Déjeuner au lac",
-      "Parcours photogénique",
-      "Aucune marche — tout en véhicule"
+      "Départ et retour Marrakech, avec transfert à la base d’Agafay",
+      "Confort et stabilité du buggy, jusqu’à deux personnes selon configuration",
+      "Déjeuner au lac Lalla Takerkoust",
+      "Pistes d’Agafay et plateau du Kik, sans marche à pied"
     ],
     "included": [
       "Buggy et carburant",
@@ -367,7 +496,7 @@
       "Max 2 personnes par buggy selon configuration",
       "Apporter vêtements couvrants et protection solaire"
     ],
-    "description": "Journée idéale pour couples et familles souhaitant confort et sensations modérées, avec déjeuner typique et beaux panoramas."
+    "description": "Cette excursion buggy d’une journée part de Marrakech : transfert à la base d’Agafay, briefing, pistes du désert d’Agafay, déjeuner au lac Lalla Takerkoust, puis plateau du Kik avant le retour à Marrakech. Le buggy (niveau 1, accessible aux familles) privilégie le confort et peut accueillir un pilote et un passager. Le même secteur Agafay–Kik existe aussi en quad, pour une conduite plus exposée. Tarif sur demande ; l’assurance personnelle et les boissons hors repas ne sont pas inclus."
   },
   {
     "id": "buggy-2-jours",
@@ -436,7 +565,7 @@
   {
     "id": "buggy-3-jours",
     "slug": "raid-buggy-3-jours-2-nuits",
-    "title": "Raid Buggy 3 Jours / 2 Nuits",
+    "title": "Raid Buggy 3 Jours dans l’Atlas",
     "duration": "3 jours",
     "nights": "2 nuits",
     "type": "Buggy",
@@ -444,7 +573,8 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
-    "shortDescription": "Circuit complet en buggy : Haut Atlas, Adassil et retour par Agafay — itinéraire officiel.",
+    "seoDescription": "Raid buggy de 3 jours dans le Haut Atlas : Agafay, vallée de N’fis, Adassil et retour. Transferts depuis Marrakech. Devis sur demande.",
+    "shortDescription": "Trois jours en buggy dans le Haut Atlas : Agafay, vallée de N’fis, Adassil, barrage de Taskourte, puis retour par Agafay.",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552659/1_iw9pxv.jpg",
     "gallery": [
       "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552659/1_iw9pxv.jpg",
@@ -482,7 +612,7 @@
       }
     ],
     "highlights": [
-      "Itinéraire complet et emblématique",
+      "Itinéraire buggy dans le Haut Atlas : Agafay, N’fis et Adassil",
       "Ascensions et panoramas jusqu’à 2000 m",
       "Deux nuits en hébergements locaux"
     ],
@@ -501,7 +631,7 @@
       "Niveau : 1 (buggy facilite passages techniques)",
       "Minimum 2 buggys"
     ],
-    "description": "Version buggy du circuit 3 jours : confort pour le passager tout en conservant les sensations et l’authenticité du parcours."
+    "description": "Ce raid buggy de 3 jours suit l’itinéraire Atlas : transfert depuis Marrakech vers Agafay, puis pistes vers Lalla Takerkoust, le plateau du Kik, la vallée de N’fis, Adassil et le barrage de Taskourte, avant le retour par Agafay. Le buggy (niveau 1) facilite les passages techniques et peut accueillir un passager. Ce n’est pas le raid de 5 jours vers Zagora et Chegaga. Tarif sur demande."
   },
   {
     "id": "buggy-4-jours",
@@ -561,5 +691,128 @@
       "Minimum 2 buggys"
     ],
     "description": "Raid idéal pour ceux qui veulent prolonger l’expérience Atlas par une halte littorale, tout en conservant confort et sécurité."
+  },
+  {
+    "id": "buggy-5-jours",
+    "slug": "raid-buggy-5-jours-4-nuits-ouarzazate-chegaga-agafay",
+    "title": "Raid Buggy 5 Jours : Zagora, Chegaga et Agafay",
+    "duration": "5 jours",
+    "nights": "4 nuits",
+    "type": "Buggy",
+    "difficulty": "Niveau 1–2",
+    "startLocation": "Marrakech",
+    "endLocation": "Marrakech",
+    "price": "Sur demande",
+    "seoDescription": "Raid buggy de 5 jours au Maroc : Zagora, dunes d’Erg Chegaga et retour à Agafay. Transfert inclus Marrakech → Ouarzazate, où commencent les étapes en buggy. Vols et nuits à Marrakech non inclus.",
+    "shortDescription": "Raid de 5 jours en buggy dans le sud marocain : Ouarzazate, vallée du Drâa, Zagora, Erg Lihoudi, Erg Chegaga, Lac Iriki, Taliouine, puis retour par le Haut Atlas jusqu’à Agafay.",
+    "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686797/72bc3fcf-f30e-46cb-ae38-8a3739f84c2b_x3zdmo.jpg",
+    "gallery": [
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686797/72bc3fcf-f30e-46cb-ae38-8a3739f84c2b_x3zdmo.jpg",
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686795/92eb83a6-74c2-48aa-a4bf-93ec3815928d_mguyhe.jpg",
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686792/884b1814-db72-4f52-9161-6e3d07bd310e_surost.jpg",
+      "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686790/e945fed6-515e-4826-838c-95c0864d365c_wtt1b3.jpg"
+    ],
+    "program": [
+      {
+        "day": "Jour 1",
+        "title": "Ouarzazate → Agdz → Zagora",
+        "distance": "165 km",
+        "details": [
+          "Petit-déjeuner à Ouarzazate, puis briefing général.",
+          "Présentation des buggys, consignes de sécurité et prise en main avant le départ sur piste.",
+          "Ouarzazate → Agdz (environ 70 km) : descente vers la vallée du Drâa.",
+          "Agdz → Zagora (environ 95 km) : découverte progressive de la grande vallée du Drâa, palmeraies, villages en terre et paysages désertiques.",
+          "Déjeuner en route.",
+          "Arrivée à Zagora. Temps libre pour découvrir la ville et son souk.",
+          "Dîner et nuit à Zagora (hôtel, riad ou gîte)."
+        ]
+      },
+      {
+        "day": "Jour 2",
+        "title": "Zagora → M’Hamid → Erg Lihoudi",
+        "distance": "155 km",
+        "details": [
+          "Petit-déjeuner puis départ de Zagora en direction du sud.",
+          "Zagora → M’Hamid (environ 95 km) : dernière grande zone habitée avant l’entrée dans les espaces désertiques.",
+          "M’Hamid → Erg Lihoudi (environ 60 km selon le tracé) : passage progressif de la route aux pistes désertiques. Les dunes apparaissent peu à peu.",
+          "Installation du bivouac à Erg Lihoudi.",
+          "Temps libre : balade dans les dunes, photos, coucher de soleil et découverte du campement.",
+          "Soirée autour du feu, dîner traditionnel et nuit en bivouac."
+        ]
+      },
+      {
+        "day": "Jour 3",
+        "title": "Erg Lihoudi → Erg Chegaga → Lac Iriki → Foum Zguid",
+        "distance": "170 km",
+        "details": [
+          "Grande journée du raid. Petit-déjeuner au bivouac puis départ sur les pistes vers Erg Chegaga.",
+          "Erg Lihoudi → Erg Chegaga (environ 60 à 70 km de piste) : traversée du désert et arrivée dans la grande zone dunaire de Chegaga.",
+          "Pause dans les dunes : photos, promenade et découverte d’Erg Chegaga en buggy.",
+          "Erg Chegaga → Lac Iriki (environ 40 à 50 km de piste) : traversée de paysages désertiques en direction du lac.",
+          "Lac Iriki → Foum Zguid (environ 50 km de piste). Le Lac Iriki fait partie du parc national d’Iriqui. Les distances exactes varient selon les pistes et l’état du terrain.",
+          "Déjeuner pique-nique en route.",
+          "Arrivée à Foum Zguid en fin de journée.",
+          "Dîner et nuit en hôtel, gîte ou bivouac. Douche obligatoire."
+        ]
+      },
+      {
+        "day": "Jour 4",
+        "title": "Foum Zguid → Tissint → Taliouine",
+        "distance": "185 km",
+        "details": [
+          "Petit-déjeuner. Sortie du désert et entrée dans les paysages de l’Anti-Atlas.",
+          "Foum Zguid → Tissint (environ 75 km) : paysages montagneux et désertiques.",
+          "Tissint → Taliouine (environ 110 km) : continuation à travers l’Anti-Atlas.",
+          "Déjeuner en route.",
+          "Arrivée à Taliouine, connue pour sa production de safran. Selon les horaires, possibilité de visiter une coopérative locale et de découvrir les produits du terroir.",
+          "Dîner et nuit en hôtel, riad ou gîte. Douche obligatoire."
+        ]
+      },
+      {
+        "day": "Jour 5",
+        "title": "Taliouine → Désert d’Agafay",
+        "distance": "220 km",
+        "details": [
+          "Dernière journée du raid en buggy. Petit-déjeuner puis départ de Taliouine vers Ouzioua et la vallée d’Ouneine, à travers les paysages sauvages du Haut Atlas et les villages berbères traditionnels.",
+          "Continuation vers Ijoukak puis Ouirgane, entre pistes montagneuses, vallées et panoramas authentiques.",
+          "Déjeuner pique-nique en cours de route, selon le rythme du groupe et l’avancement du parcours.",
+          "L’après-midi, passage par le plateau du Kik, avec de magnifiques vues sur le Haut Atlas, puis direction le lac de Lalla Takerkoust et les paysages rocailleux du désert d’Agafay.",
+          "Arrivée à Agafay en fin de journée, restitution des buggys et fin du raid.",
+          "Transfert retour vers Marrakech."
+        ]
+      }
+    ],
+    "highlights": [
+      "5 jours de raid en buggy à travers le sud marocain, de Ouarzazate jusqu’à Agafay.",
+      "Vallée du Drâa, Zagora, M’Hamid et nuit en bivouac à Erg Lihoudi.",
+      "Grande journée dunes : Erg Chegaga, Lac Iriki et parc national d’Iriqui.",
+      "Traversée de l’Anti-Atlas et étape à Taliouine, capitale du safran.",
+      "Finale spectaculaire par le Haut Atlas jusqu’au désert d’Agafay."
+    ],
+    "included": [
+      "Transfert Marrakech → Ouarzazate (minibus, col du Tizi n’Tichka et visite d’Aït Ben Haddou).",
+      "Buggy, carburant et assistance mécanique.",
+      "Équipements complets pilote et passager.",
+      "Guides professionnels expérimentés.",
+      "4 nuits : Zagora, bivouac à Erg Lihoudi, Foum Zguid et Taliouine.",
+      "Petits-déjeuners, déjeuners et dîners pendant le raid.",
+      "Transfert retour Agafay → Marrakech."
+    ],
+    "notIncluded": [
+      "Vols aériens",
+      "Nuits à Marrakech avant ou après le raid",
+      "Boissons hors repas",
+      "Assurances personnelles",
+      "Pourboires"
+    ],
+    "practicalInfo": [
+      "Le raid démarre à Ouarzazate. Le transfert depuis Marrakech est inclus.",
+      "Niveau 1–2 : le buggy facilite les longues étapes désertiques.",
+      "Une nuit en bivouac dans les dunes (Erg Lihoudi).",
+      "Maximum 2 personnes par buggy selon configuration.",
+      "Bagage léger conseillé pour les étapes désertiques.",
+      "Minimum 2 buggys."
+    ],
+    "description": "Ce raid buggy de 5 jours traverse le sud marocain : transfert inclus de Marrakech à Ouarzazate, puis étapes en buggy vers Agdz, Zagora, M’Hamid, Erg Lihoudi, Erg Chegaga, Lac Iriki, Foum Zguid, Taliouine et le désert d’Agafay. Les étapes motorisées commencent à Ouarzazate. Les vols, les nuits à Marrakech avant ou après le raid, les assurances personnelles, les boissons hors repas et les pourboires ne sont pas inclus. Tarif sur demande."
   }
 ]

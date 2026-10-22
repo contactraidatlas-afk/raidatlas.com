@@ -10,6 +10,8 @@ import { Calendar, Users, ArrowRight, ArrowLeft, Mail, ChevronDown } from "lucid
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
+import { markPendingInquiry } from "@/lib/ads-inquiry"
+import { isValidRequestId } from "@/lib/site"
 
 interface ActivityBookingFormProps {
   activity: {
@@ -112,10 +114,18 @@ export function ActivityBookingForm({ activity }: ActivityBookingFormProps) {
       }
 
       if (response.ok) {
-        setSubmitSuccess(result.message || "Réservation réussie !")
+        const requestId = typeof result.requestId === "string" ? result.requestId : ""
+        if (isValidRequestId(requestId)) {
+          markPendingInquiry(requestId)
+        }
+        setSubmitSuccess(result.message || "Votre demande a bien été envoyée.")
         setTimeout(() => {
           setSubmitSuccess(null)
-          router.push("/thank-you")
+          router.push(
+            isValidRequestId(requestId)
+              ? `/thank-you?request=${encodeURIComponent(requestId)}`
+              : "/thank-you",
+          )
         }, 1200)
       } else {
         // Log the error details for debugging

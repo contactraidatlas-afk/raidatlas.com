@@ -46,7 +46,7 @@ Nous proposons plusieurs formules adaptées à tous les niveaux et toutes les en
 
 ### Raid Quad 1 Jour - Découverte
 
-Parfait pour une première expérience ou pour ceux qui disposent de peu de temps, ce raid d'une journée vous emmène dans le désert d'Agafay et sur le plateau du Kik. C'est l'occasion idéale de découvrir les sensations du quad dans des paysages exceptionnels.
+Parfait pour une première expérience ou pour ceux qui disposent de peu de temps, le [raid quad d’une journée à Agafay](/activities/quad-1-jour-marrakech-agafay) vous emmène dans le désert de pierres et sur le plateau du Kik. C'est l'occasion idéale de découvrir les sensations du quad dans des paysages exceptionnels. Tous les circuits, en quad comme en buggy, sont regroupés sur la [page des raids](/activities).
 
 **Itinéraire Détaillé :**
 La journée commence par un départ matinal de Marrakech en direction du désert d'Agafay. Après un briefing complet sur la sécurité et le maniement du quad, vous entamerez la traversée des pistes rocheuses du désert. Le terrain varié vous permettra de vous familiariser progressivement avec votre machine. Vers midi, une pause est prévue au bord du lac Lalla Takerkoust, où vous pourrez admirer les eaux turquoise entourées de montagnes. Le déjeuner sera servi dans un village berbère authentique, l'occasion de découvrir la gastronomie locale. L'après-midi, le retour se fait par le plateau du Kik, offrant des vues panoramiques spectaculaires sur toute la région.
@@ -75,7 +75,7 @@ Cette formule permet une immersion plus profonde dans l'aventure, avec une nuit 
 
 ### Raid Quad 3 Jours - Expédition
 
-Le grand classique de Raid Atlas : un parcours complet traversant le Haut Atlas, Adassil, le barrage de Taskourte et le désert d'Agafay. Cette expédition offre une expérience complète du Maroc en quad.
+Le grand classique de Raid Atlas : un parcours complet traversant le Haut Atlas, Adassil, le barrage de Taskourte et le désert d'Agafay. Le détail de cette formule est sur le [raid quad de 3 jours](/activities/raid-quad-3-jours-2-nuits). Cette expédition offre une expérience complète du Maroc en quad, distincte du raid de 5 jours vers Zagora et Chegaga.
 
 **Programme Détaillé :**
 
@@ -97,13 +97,17 @@ Descente progressive vers le désert d'Agafay. Le contraste entre la montagne ve
 L'extension ultime du raid 3 jours, avec exploration des hauts plateaux et nuit à Ounagha, près de la côte atlantique. Cette formule permet de découvrir une facette supplémentaire du Maroc.
 
 **Spécificités :**
-Le quatrième jour vous emmène vers la zone côtière proche d'Essaouira, offrant un mix unique entre montagne et océan. Vous découvrirez des paysages encore plus variés, avec la possibilité d'apercevoir l'océan Atlantique depuis les hauteurs. C'est l'expérience la plus complète que nous proposons, permettant de découvrir toutes les facettes du Maroc en quad.
+Le quatrième jour vous emmène vers la zone côtière proche d'Essaouira, offrant un mix unique entre montagne et océan. Vous découvrirez des paysages encore plus variés, avec la possibilité d'apercevoir l'océan Atlantique depuis les hauteurs. Cette formule Atlas + Ounagha est distincte du raid de 5 jours vers Zagora et Chegaga.
 
 **Niveau requis :** Confirmé à expert
 **Distance :** 350-400 km
 **Points forts :** Découverte de la côte, expérience ultime, aventure complète
 
 ![Raid Quad 4 Jours](https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772561756/1_b5uhpt.jpg)
+
+### Raid Quad 5 Jours — Vallée du Drâa et Chegaga
+
+Le sud marocain (Zagora, dunes d’Erg Chegaga, retour par Agafay) correspond au [raid quad de 5 jours](/activities/raid-quad-5-jours-4-nuits-ouarzazate-chegaga-agafay). Le transfert depuis Marrakech jusqu’à Ouarzazate est inclus ; les étapes en quad commencent à Ouarzazate.
 
 ## Préparation et Équipement
 
@@ -314,12 +318,12 @@ Le buggy permet de partager l'expérience à deux. Un pilote et un passager peuv
 ### 6. Prix
 
 **Quad :**
-Le quad est généralement 20 à 30% moins cher que le buggy. Pour un raid d'une journée, comptez environ 1800-2000 DH par personne. C'est l'option la plus économique, surtout si chaque personne du groupe veut piloter.
+Le tarif du quad est généralement indiqué par personne, car chacun pilote son véhicule. Le montant exact dépend de la durée, des dates et de la composition du groupe.
 
 **Buggy :**
-Le buggy coûte plus cher, environ 2500-3000 DH par véhicule pour une journée. Cependant, comme il peut accueillir deux personnes, le coût par personne peut être similaire au quad si vous êtes deux. C'est un bon investissement pour le confort et la sécurité supplémentaires.
+Le buggy se tarife souvent par véhicule (pilote + passager). Pour deux personnes, le coût par tête peut se rapprocher de celui du quad. Demandez un devis pour comparer les deux formules sur le même circuit.
 
-**Verdict :** Le quad est plus économique pour une personne seule.
+**Verdict :** Le quad est souvent plus simple à budgéter pour une personne seule ; le buggy peut être intéressant à deux. Les tarifs Raid Atlas se confirment sur demande.
 
 ## Quel Véhicule pour Quel Profil ?
 
@@ -340,6 +344,8 @@ Le buggy coûte plus cher, environ 2500-3000 DH par véhicule pour une journée.
 - Vous voulez profiter des paysages sans fatigue
 - Vous êtes débutant et peu confiant
 - Vous voulez protéger vos enfants tout en leur faisant vivre l'aventure
+
+En buggy, une [journée à Agafay au départ de Marrakech](/activities/raid-buggy-1-jour) convient pour une première sortie. Le sud (Zagora, Erg Chegaga, retour à Agafay) est décrit sur le [raid buggy de 5 jours](/activities/raid-buggy-5-jours-4-nuits-ouarzazate-chegaga-agafay).
 
 ## Notre Recommandation
 
@@ -384,9 +390,9 @@ Le Maroc est une terre de contrastes saisissants où se côtoient déserts aride
 
 ![Paysages Maroc](https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552537/3_b3xehf.jpg)
 
-## 1. Le Désert d'Agafay - Le Sahara aux Portes de Marrakech
+## 1. Le Désert d'Agafay - Un désert de pierres aux portes de Marrakech
 
-À seulement 40 kilomètres de Marrakech, le désert d'Agafay est souvent la première étape de nos raids, et quelle étape ! Contrairement au Sahara sablonneux, Agafay est un désert de pierres et de roches qui offre des paysages lunaires absolument fascinants.
+À seulement 40 kilomètres de Marrakech, le désert d'Agafay est souvent la première étape de nos raids, et quelle étape ! Ce n’est pas le Sahara de dunes : Agafay est un désert de pierres et de roches, un paysage lunaire tout près de la ville. Les grandes dunes d’Erg Chegaga se trouvent plus au sud, sur les raids de plusieurs jours. Cette étape Agafay figure notamment sur le [raid buggy d’une journée depuis Marrakech](/activities/raid-buggy-1-jour).
 
 ### Caractéristiques Uniques
 
@@ -410,7 +416,7 @@ Le désert d'Agafay se visite toute l'année, mais le printemps (mars-mai) et l'
 
 ## 2. Les Montagnes de l'Atlas - Le Toit de l'Afrique du Nord
 
-La chaîne de l'Atlas est l'épine dorsale du Maroc, s'étirant sur plus de 700 kilomètres. Nos raids vous emmènent dans le Haut Atlas, où les sommets dépassent les 4000 mètres d'altitude, offrant des paysages de haute montagne spectaculaires.
+La chaîne de l'Atlas est l'épine dorsale du Maroc, s'étirant sur plus de 700 kilomètres. Nos raids vous emmènent dans le Haut Atlas, où les sommets dépassent les 4000 mètres d'altitude, offrant des paysages de haute montagne spectaculaires. En buggy, ce massif est notamment au programme du [raid de 3 jours dans l’Atlas](/activities/raid-buggy-3-jours-2-nuits).
 
 ### Un Terrain d'Exception
 
@@ -880,7 +886,7 @@ Conseils : Bain chaud, étirements légers, massage si possible.
 
 Votre premier raid quad au Maroc sera une expérience inoubliable si vous le préparez correctement. Cette checklist peut sembler longue, mais la plupart des points sont du bon sens. L'essentiel est d'arriver en forme, bien équipé, et avec l'envie de vivre une aventure extraordinaire.
 
-N'oubliez pas : chez Raid Atlas, nous sommes là pour vous accompagner à chaque étape. N'hésitez pas à nous contacter si vous avez la moindre question avant votre départ. Notre expérience de plus de 10 ans nous permet de vous conseiller au mieux pour que votre premier raid soit une réussite totale.
+N'oubliez pas : chez Raid Atlas, nous sommes là pour vous accompagner à chaque étape. N'hésitez pas à nous contacter si vous avez la moindre question avant votre départ.
 
 Prêt pour l'aventure ? On vous attend au Maroc !
 
@@ -1437,20 +1443,19 @@ Au-delà des paysages spectaculaires et des sensations du quad, c'est cette dime
     metaKeywords: ['sécurité raid quad', 'équipement protection quad', 'assurance raid maroc', 'conseils sécurité quad', 'formation quad maroc'],
     content: `# Sécurité en Raid Quad au Maroc : Tout ce qu'il Faut Savoir
 
-La sécurité est la priorité absolue chez Raid Atlas. Avec plus de 10 ans d'expérience et zéro accident grave, nous avons développé des protocoles rigoureux qui garantissent votre sécurité tout en vous permettant de profiter pleinement de l'aventure. Ce guide complet vous explique toutes nos mesures de sécurité, l'équipement fourni, la formation des guides et nos conseils pour un raid sans risque.
+La sécurité est une priorité sur les raids Raid Atlas. Ce guide explique le déroulé type d’un briefing, l’équipement généralement fourni, et les précautions à prendre pour profiter d’un raid quad ou buggy. Les détails exacts figurent sur chaque fiche circuit.
 
 ![Sécurité Quad](https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552536/1_pawkve.jpg)
 
-## Notre Bilan Sécurité - 10 Ans d'Excellence
+## Ce que nous mettons en place
 
-Depuis notre création, nous avons organisé plus de 5000 raids avec plus de 15000 participants. Notre bilan sécurité est exemplaire :
-- **Zéro accident grave** en 10 ans d'activité
-- **Taux de satisfaction sécurité** : 98%
-- **Formation continue** de nos guides
-- **Maintenance préventive** systématique des quads
-- **Protocoles d'urgence** testés et éprouvés
+Sur les raids publiés, le déroulé prévoit notamment :
+- Un briefing avant le départ
+- Un encadrement sur piste
+- De l’équipement de protection (casque, et selon le circuit masque ou gants)
+- Une assistance mécanique indiquée dans les inclus du programme
 
-Ce bilan n'est pas le fruit du hasard, mais le résultat d'une approche professionnelle et rigoureuse de la sécurité à tous les niveaux.
+Les protocoles précis peuvent varier selon le raid (journée Agafay ou circuit de plusieurs jours). Relisez la fiche du circuit choisi.
 
 ## Équipement de Protection Fourni
 
@@ -1698,7 +1703,7 @@ Nous avons en permanence :
 - **Pompiers** : 15
 - **Police** : 19
 - **Hôpitaux partenaires** : Contacts directs
-- **Assurance** : Ligne d'urgence 24/7
+- **Contact Raid Atlas** : téléphone et WhatsApp indiqués sur le site
 
 ## Assurances
 
@@ -1793,9 +1798,8 @@ Nous pouvons annuler ou reporter un raid en cas de :
 - **Neige importante** : Cols de montagne impraticables
 - **Orages** : Risque de foudre
 
-**En cas d'annulation :**
-- Report gratuit à une autre date
-- Ou remboursement intégral
+**En cas d'annulation météo :**
+Les modalités (report ou remboursement) sont confirmées au moment de la réservation.
 
 ### Adaptation du Programme
 
@@ -1806,31 +1810,17 @@ Si les conditions se dégradent pendant le raid :
 
 **Votre sécurité prime sur le programme.**
 
-## Témoignages Sécurité
-
-**Marie, France :**
-*"J'étais inquiète avant mon premier raid, mais l'équipe de Raid Atlas m'a mise en confiance dès le briefing. Les guides sont ultra-professionnels et la sécurité est vraiment leur priorité. Je me suis sentie en sécurité du début à la fin."*
-
-**Thomas, Belgique :**
-*"Après une petite chute sans gravité, j'ai été impressionné par la réactivité du guide. Premiers soins immédiats, vérification complète, et j'ai pu continuer sans problème. Très pro !"*
-
-**Sophie, Suisse :**
-*"Avec mes enfants (8 et 12 ans), j'avais des craintes. Le buggy 2 places est parfait, très sûr, et les guides ont été aux petits soins. Une expérience familiale réussie en toute sécurité."*
-
 ## Conclusion
 
-La sécurité en raid quad n'est pas une option, c'est une obligation. Chez Raid Atlas, nous avons fait de la sécurité notre priorité absolue, sans pour autant sacrifier le plaisir et l'aventure. Notre bilan de 10 ans sans accident grave témoigne de l'efficacité de nos protocoles.
+La sécurité en raid quad ou buggy repose sur un briefing, un encadrement et du matériel adapté au circuit. Relisez les inclus et les infos pratiques de la fiche choisie, puis posez vos questions avant le départ.
 
-En choisissant Raid Atlas, vous choisissez :
-- **Des guides professionnels** formés et expérimentés
-- **Un équipement de qualité** régulièrement contrôlé
-- **Des protocoles rigoureux** éprouvés depuis 10 ans
-- **Une assurance complète** pour votre tranquillité
-- **Une attention constante** à votre sécurité
+En choisissant un raid Raid Atlas, vous retrouvez :
+- Un programme publié jour par jour
+- Un briefing avant la prise en main
+- L’équipement indiqué dans les inclus du circuit
+- Un contact WhatsApp, téléphone ou email pour préparer le départ
 
-Profitez pleinement de votre aventure marocaine en toute sérénité. Nous nous occupons de votre sécurité, vous n'avez qu'à profiter des paysages exceptionnels et des sensations du quad !
-
-**Raid Atlas - L'Aventure en Toute Sécurité**`
+**Raid Atlas — raids quad et buggy au Maroc**`
   },
   {
     id: '8',
@@ -2416,25 +2406,9 @@ Avant le départ, un briefing adapté est organisé pour les enfants :
 
 ## Budget Famille
 
-### Tarifs Indicatifs
+Les tarifs Raid Atlas sont communiqués sur demande. Ils dépendent du véhicule (quad ou buggy), de la durée, des dates et du nombre de participants. Pour une famille, le buggy est souvent plus simple à budgéter car un adulte peut conduire avec un passager.
 
-**Raid 1/2 journée :**
-- Buggy 2 places : 1200 DH
-- Buggy 4 places : 1800 DH
-
-**Raid 1 jour :**
-- Buggy 2 places : 2200 DH
-- Buggy 4 places : 3200 DH
-
-**Raid 2 jours :**
-- Sur devis selon nombre de personnes
-- Hébergement et repas inclus
-
-### Réductions Familles
-
-- **2ème enfant** : -10%
-- **3ème enfant** : -15%
-- **Groupes familiaux** (2 familles+) : -15%
+Contactez-nous avec les âges des enfants et le circuit envisagé pour recevoir une proposition.
 
 ### Inclus dans nos Tarifs
 

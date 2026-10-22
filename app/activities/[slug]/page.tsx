@@ -2,17 +2,18 @@
 import { Navigation } from "@/components/navigation"
 import { StickyButtons } from "@/components/sticky-buttons"
 import { ActivityBookingForm } from "@/components/activity-booking-form"
-import { ActivityReviews } from "@/components/activity-reviews"
 import { ActivityFAQ } from "@/components/activity-faq"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Star, MapPin, Check, X, ChevronLeft, ChevronRight, Clock } from "lucide-react"
+import { MapPin, Check, X, ChevronLeft, ChevronRight, Star } from "lucide-react"
 import { notFound } from "next/navigation"
 import { motion } from "framer-motion"
 import Image from "next/image"
+import Link from "next/link"
 import { useEffect, useState } from "react"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import allActivities from "@/data/activities.json"
+import { relatedActivities } from "@/lib/seo"
 
 type ProgramDay = {
   day: string
@@ -36,7 +37,7 @@ type Activity = {
   endLocation?: string
   rating?: string
   reviewCount?: string
-  maxGroupSize: string
+  maxGroupSize?: string
   location: string
   heroImage: string
   srcImage: string
@@ -65,15 +66,15 @@ const activitiesData: Activity[] = (allActivities as any[]).map((a: any, idx: nu
   longDescription: a.description ?? a.shortDescription,
   price: a.price,
   duration: a.duration,
-  rating: a.rating ?? "4.9",
-  reviewCount: a.reviewCount ?? "100+",
+  rating: a.rating,
+  reviewCount: a.reviewCount,
   nights: a.nights,
   type: a.type,
   difficulty: a.difficulty,
   startLocation: a.startLocation,
   endLocation: a.endLocation,
-  maxGroupSize: a.maxGroupSize ?? "8 people",
-  location: a.location ?? "Raid Atlas, Morocco",
+  maxGroupSize: a.maxGroupSize,
+  location: a.location ?? ([a.startLocation, a.endLocation].filter(Boolean).join(" → ") || "Marrakech, Maroc"),
   heroImage: a.title,
   srcImage: (a as any).srcImage ?? fallbackActivityImages[idx % fallbackActivityImages.length],
   highlights: a.highlights ?? [],
@@ -166,11 +167,10 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
                   {activity.difficulty}
                 </Badge>
               )}
-              {activity.rating && (
+              {activity.startLocation && activity.endLocation && (
                 <div className="flex items-center bg-black/50 backdrop-blur-sm rounded-full px-4 py-2">
-                  <Star className="h-4 w-4 text-yellow-400 fill-current mr-2" />
-                  <span className="font-semibold text-sm">{activity.rating}</span>
-                  <span className="ml-1 text-sm opacity-80">({activity.reviewCount})</span>
+                  <MapPin className="h-4 w-4 mr-2" />
+                  <span className="text-sm">{activity.startLocation} → {activity.endLocation}</span>
                 </div>
               )}
             </motion.div>
@@ -212,6 +212,19 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
       </motion.section>
 
       <div className="container mx-auto px-4 py-12">
+        <nav aria-label="Fil d’Ariane" className="mb-8 text-sm text-muted-foreground">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li>
+              <Link href="/" className="hover:text-primary">Accueil</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href="/activities" className="hover:text-primary">Raids</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li className="text-foreground font-medium">{activity.title}</li>
+          </ol>
+        </nav>
         <div className="grid lg:grid-cols-3 gap-12">
           {/* Main Content */}
           <div className="order-2 lg:order-1 lg:col-span-2 space-y-12">
@@ -230,9 +243,21 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
                 <h2 className="text-3xl font-bold text-foreground">À Propos de Cette Aventure</h2>
               </div>
               
-              <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
+              <p className={`text-lg text-muted-foreground leading-relaxed ${activity.slug === "raid-buggy-1-jour" ? "mb-6" : "mb-10"}`}>
                 {activity.longDescription}
               </p>
+              {activity.slug === "raid-buggy-1-jour" && (
+                <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
+                  Même secteur Agafay–Kik en quad :{" "}
+                  <Link
+                    href="/activities/quad-1-jour-marrakech-agafay"
+                    className="text-primary font-medium underline-offset-4 hover:underline"
+                  >
+                    Raid Quad 1 Jour – Désert d’Agafay
+                  </Link>
+                  . Le buggy reste le choix le plus confortable, avec jusqu’à deux personnes par véhicule.
+                </p>
+              )}
 
               <div className="bg-background/80 rounded-xl p-6 border border-border/30">
                 <h3 className="text-2xl font-semibold mb-6 flex items-center">
@@ -265,7 +290,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
 
             {/* What's Included */}
             <motion.section initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
-              <h3 className="text-2xl font-semibold mb-4">Ce qui est Inclus</h3>
+              <h2 className="text-2xl font-semibold mb-4">Ce qui est inclus</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {activity.included.map((item: string, index: number) => (
                   <div key={index} className="flex items-start">
@@ -279,7 +304,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
             {/* Full Program */}
             {activity.program.length > 0 && (
               <motion.section initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6 }}>
-                <h3 className="text-2xl font-semibold mb-6">Programme Complet</h3>
+                <h2 className="text-2xl font-semibold mb-6">Programme Complet</h2>
                 <div className="space-y-6">
                   {activity.program.map((day: ProgramDay, index: number) => (
                     <div key={index} className="border border-border/50 rounded-xl bg-card/40 overflow-hidden">
@@ -309,10 +334,9 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
               </motion.section>
             )}
 
-            {/* Not Included */}
-            {/* {activity.notIncluded.length > 0 && (
+            {activity.notIncluded.length > 0 && (
               <motion.section initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
-                <h3 className="text-2xl font-semibold mb-4">Ce qui n'est pas Inclus</h3>
+                <h2 className="text-2xl font-semibold mb-4">Ce qui n&apos;est pas inclus</h2>
                 <div className="grid md:grid-cols-2 gap-4">
                   {activity.notIncluded.map((item: string, index: number) => (
                     <div key={index} className="flex items-start">
@@ -322,12 +346,11 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
                   ))}
                 </div>
               </motion.section>
-            )} */}
+            )}
 
-            {/* Practical Info */}
-            {/* {activity.practicalInfo.length > 0 && (
+            {activity.practicalInfo.length > 0 && (
               <motion.section initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
-                <h3 className="text-2xl font-semibold mb-4">Infos Pratiques</h3>
+                <h2 className="text-2xl font-semibold mb-4">Infos pratiques</h2>
                 <div className="space-y-3">
                   {activity.practicalInfo.map((info: string, index: number) => (
                     <div key={index} className="flex items-start">
@@ -337,7 +360,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
                   ))}
                 </div>
               </motion.section>
-            )} */}
+            )}
 
             {/* Map Section */}
             <motion.section
@@ -392,7 +415,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
                 </div>
                 <div className="flex items-center space-x-2 justify-center sm:justify-start">
                   <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
-                  <span>3h vers le Sahara</span>
+                  <span>Raids de plusieurs jours vers Chegaga</span>
                 </div>
                 <div className="flex items-center space-x-2 justify-center sm:justify-start">
                   <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
@@ -403,7 +426,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
 
             {/* Gallery */}
             <motion.section initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
-              <h3 className="text-2xl font-semibold mb-6">Galerie</h3>
+              <h2 className="text-2xl font-semibold mb-6">Galerie</h2>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {activity.gallery.map((imgSrc: string, index: number) => (
                   <div
@@ -418,7 +441,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
                   >
                     <Image
                       src={imgSrc}
-                      alt={`Gallery image ${index + 1}`}
+                      alt={`${activity.title} — photo ${index + 1}`}
                       fill
                       className="object-cover rounded-lg hover:scale-105 transition-transform"
                       sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 33vw"
@@ -468,7 +491,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
                     {lightboxIndex !== null && (
                       <Image
                         src={activity.gallery[lightboxIndex]}
-                        alt={`Gallery image ${lightboxIndex + 1}`}
+                        alt={`${activity.title} — photo ${lightboxIndex + 1}`}
                         fill
                         className="object-contain"
                         priority
@@ -479,15 +502,28 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
               </DialogContent>
             </Dialog>
 
-            {/* Reviews */}
             <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
-              <ActivityReviews activityId={activity.id} />
+              <ActivityFAQ activity={activity} />
             </motion.div>
 
-            {/* FAQ */}
-            <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }}>
-              <ActivityFAQ activityId={activity.id} />
-            </motion.div>
+            {relatedActivities(activity).length > 0 && (
+              <section>
+                <h2 className="text-2xl font-semibold mb-6">Autres raids</h2>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {relatedActivities(activity).map((related) => (
+                    <Link
+                      key={related.id}
+                      href={`/activities/${related.slug ?? related.id}`}
+                      className="border border-border/50 rounded-xl p-4 hover:border-primary/40 transition-colors bg-card/40"
+                    >
+                      <p className="text-sm text-primary font-medium">{related.type} · {related.duration}</p>
+                      <h3 className="font-semibold mt-1">{related.title}</h3>
+                      <p className="text-sm text-muted-foreground mt-2 line-clamp-2">{related.shortDescription}</p>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
 
           {/* Booking Sidebar */}
@@ -518,13 +554,10 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
                         <span className="font-medium">{activity.difficulty}</span>
                       </div>
                     )}
-                    {activity.rating && (
+                    {activity.nights && activity.nights !== "0" && (
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Note :</span>
-                        <div className="flex items-center">
-                          <Star className="h-4 w-4 text-yellow-400 fill-current mr-1" />
-                          <span className="font-medium">{activity.rating}</span>
-                        </div>
+                        <span className="text-muted-foreground">Nuits :</span>
+                        <span className="font-medium">{activity.nights}</span>
                       </div>
                     )}
                   </div>

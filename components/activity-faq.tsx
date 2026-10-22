@@ -1,67 +1,86 @@
+"use client"
+
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { CONTACT } from "@/lib/site"
 
-interface ActivityFAQProps {
-  activityId: string
+type ActivityFaqSource = {
+  title: string
+  duration: string
+  type?: string
+  difficulty?: string
+  nights?: string
+  startLocation?: string
+  included: string[]
+  notIncluded: string[]
+  practicalInfo: string[]
 }
 
-const faqData = {
-  "sunset-quad-adventure": [
+function buildFaqs(activity: ActivityFaqSource) {
+  const vehicle = (activity.type || "véhicule").toLowerCase()
+  const included = activity.included.filter(Boolean)
+  const practical = activity.practicalInfo.filter(Boolean)
+  const transfer = included.find((item) => /transfert/i.test(item))
+  const startNote = practical.find((item) => /démarre à/i.test(item))
+  const faqs = [
     {
-      question: "What should I wear for the quad biking experience?",
-      answer:
-        "We recommend wearing comfortable, closed-toe shoes, long pants, and bringing a light jacket for the evening. Sunglasses and sunscreen are also essential. We provide helmets and safety equipment.",
+      question: `Faut-il déjà savoir conduire un ${vehicle} ?`,
+      answer: activity.difficulty
+        ? `Ce circuit est présenté comme ${activity.difficulty.toLowerCase()}. Un briefing et une prise en main sont prévus avant le départ. Les détails pratiques indiqués sur cette page précisent le niveau attendu.`
+        : "Un briefing et une prise en main sont prévus avant le départ. Le niveau indiqué sur cette page vous aide à choisir le circuit adapté.",
     },
     {
-      question: "Do I need previous quad biking experience?",
-      answer:
-        "No previous experience is required! Our professional guides will provide a comprehensive safety briefing and basic training before the adventure begins. The tour is suitable for beginners.",
+      question: "Que comprend le tarif ?",
+      answer: included.length
+        ? `Selon le programme : ${included.join(" ; ")}`
+        : "Les éléments inclus sont listés sur cette page. Le tarif est communiqué sur demande.",
     },
     {
-      question: "What happens if the weather is bad?",
-      answer:
-        "Safety is our priority. In case of severe weather conditions, we will reschedule your tour or provide a full refund. Light rain or wind typically doesn't affect the tour.",
+      question: "D’où part le raid ?",
+      answer: startNote
+        ? startNote
+        : transfer
+          ? `${transfer} Le départ du circuit est prévu depuis ${activity.startLocation || "Marrakech"}.`
+          : `Le circuit est organisé au départ de ${activity.startLocation || "Marrakech"}. Les modalités de prise en charge sont précisées à la réservation.`,
     },
     {
-      question: "Is hotel pickup included?",
-      answer:
-        "Yes, we provide complimentary pickup and drop-off from most hotels in Marrakech. Please provide your hotel details when booking, and we'll confirm the pickup time.",
+      question: "Quelle est la durée du circuit ?",
+      answer: activity.nights && activity.nights !== "0"
+        ? `${activity.title} dure ${activity.duration}, avec ${activity.nights}.`
+        : `${activity.title} dure ${activity.duration}.`,
     },
     {
-      question: "What's the minimum age for this activity?",
-      answer:
-        "The minimum age is 16 years old. Participants under 18 must be accompanied by an adult and have parental consent.",
+      question: "Comment réserver ?",
+      answer: `Utilisez le formulaire de cette page, WhatsApp (${CONTACT.phoneDisplay}) ou l’email ${CONTACT.email}. Un membre de l’équipe confirme les disponibilités et le tarif.`,
     },
-  ],
-  "desert-discovery-tour": [
-    {
-      question: "How physically demanding is this tour?",
-      answer:
-        "The tour is moderately physical. You'll be riding quad bikes for several hours with breaks. Basic fitness is recommended, but it's suitable for most people in reasonable health.",
-    },
-    {
-      question: "What's included in the traditional lunch?",
-      answer:
-        "The traditional Berber lunch includes tagine, couscous, fresh bread, seasonal vegetables, and mint tea. We can accommodate dietary restrictions with advance notice.",
-    },
-    {
-      question: "Can I bring my camera?",
-      answer:
-        "We encourage bringing cameras for the stunning scenery. We recommend a secure bag or strap to protect your equipment during the ride.",
-    },
-    {
-      question: "How many people are in a typical group?",
-      answer:
-        "We keep groups small for a more personalized experience, typically 6-10 people maximum. This ensures better attention from guides and a more intimate experience.",
-    },
-  ],
+  ]
+
+  if (practical.length) {
+    faqs.push({
+      question: "Quelles informations pratiques faut-il connaître ?",
+      answer: practical.join(" "),
+    })
+  }
+
+  if (activity.notIncluded.length) {
+    faqs.push({
+      question: "Qu’est-ce qui n’est pas inclus ?",
+      answer: activity.notIncluded.join(" "),
+    })
+  }
+
+  return faqs
 }
 
-export function ActivityFAQ({ activityId }: ActivityFAQProps) {
-  const faqs = faqData[activityId as keyof typeof faqData] || faqData["sunset-quad-adventure"]
+export function buildActivityFaqs(activity: ActivityFaqSource) {
+  return buildFaqs(activity)
+}
+
+export function ActivityFAQ({ activity }: { activity: ActivityFaqSource }) {
+  const faqs = buildFaqs(activity)
 
   return (
     <section>
-      <h3 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h3>
+      <h2 className="text-2xl font-semibold mb-6">Questions fréquentes</h2>
       <Accordion type="single" collapsible className="w-full">
         {faqs.map((faq, index) => (
           <AccordionItem key={index} value={`item-${index}`}>

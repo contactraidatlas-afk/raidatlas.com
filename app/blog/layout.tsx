@@ -1,35 +1,34 @@
 import type { Metadata } from "next"
+import { DEFAULT_OG_ALT, DEFAULT_OG_IMAGE } from "@/lib/site"
 
 export const metadata: Metadata = {
-	title: "Blog - Raid Atlas | Guides et Conseils Quad & Buggy au Maroc",
-	description:
-		"Découvrez nos guides, conseils et récits d'aventures en quad et buggy au Maroc. Tout ce qu'il faut savoir pour préparer votre raid dans l'Atlas et le désert d'Agafay.",
-	keywords: [
-		"blog quad maroc",
-		"conseils raid maroc",
-		"guide buggy maroc",
-		"aventure atlas",
-		"raid maroc blog",
-	],
-	openGraph: {
-		title: "Blog - Raid Atlas | Guides et Conseils Quad & Buggy",
-		description:
-			"Guides, conseils et récits d'aventures en quad et buggy au Maroc",
-		images: [
-			{
-				url: "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552536/1_pawkve.jpg",
-				width: 1200,
-				height: 630,
-				alt: "Blog Raid Atlas",
-			},
-		],
-	},
+  title: "Blog quad et buggy au Maroc",
+  description:
+    "Guides pour préparer un raid quad ou buggy au Maroc : Agafay, Atlas, choix du véhicule, saison, sécurité et conseils pratiques.",
+  openGraph: {
+    title: "Blog Raid Atlas — guides quad et buggy au Maroc",
+    description:
+      "Conseils et guides pour choisir et préparer un raid quad ou buggy au Maroc.",
+    url: "/blog",
+    type: "website",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: DEFAULT_OG_ALT,
+      },
+    ],
+  },
+  alternates: {
+    canonical: "/blog",
+  },
 }
 
 export default function BlogLayout({
-	children,
+  children,
 }: {
-	children: React.ReactNode
+  children: React.ReactNode
 }) {
-	return <>{children}</>
+  return <>{children}</>
 }

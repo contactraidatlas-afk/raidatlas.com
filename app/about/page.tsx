@@ -69,9 +69,9 @@ export default function AboutPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.8 }}
           >
-            La première entreprise d'aventure sportive du Maroc, dédiée à offrir des expériences en plein air extraordinaires 
-            qui mettent en valeur la beauté à couper le souffle des montagnes de l'Atlas et du désert du Sahara. Chaque aventure est 
-            conçue avec passion, précision et un engagement inébranlable envers votre sécurité et satisfaction.
+            Raid Atlas organise des raids quad et buggy au départ de Marrakech. Les circuits relient le désert d’Agafay,
+            les montagnes de l’Atlas et, sur les formules plus longues, le sud marocain. L’objectif est simple :
+            proposer des itinéraires clairs, encadrés, adaptés à la durée que vous choisissez.
           </motion.p>
 
           {/* Stats */}
@@ -82,10 +82,10 @@ export default function AboutPage() {
             transition={{ delay: 1, duration: 0.8 }}
           >
             {[
-              { number: "10,000+", label: "Aventuriers Heureux", icon: Users },
-              { number: "500+", label: "Aventures Complétées", icon: Mountain },
-              { number: "4.9/5", label: "Note Moyenne", icon: Star },
-              { number: "6", label: "Années d'Expérience", icon: Award }
+              { number: "Quad", label: "Raids 1 à 5 jours", icon: Users },
+              { number: "Buggy", label: "Même famille de circuits", icon: Mountain },
+              { number: "Agafay", label: "Désert près de Marrakech", icon: Star },
+              { number: "Atlas", label: "Pistes et villages", icon: Award }
             ].map((stat, index) => (
               <motion.div
                 key={index}
@@ -130,14 +130,12 @@ export default function AboutPage() {
               
               <div className="space-y-6 text-lg leading-relaxed">
                 <p className="text-muted-foreground">
-                  Née d'une passion pour les paysages extraordinaires du Maroc, Raid Atlas a commencé comme une vision de partager 
-                  la beauté brute et les aventures palpitantes que notre terre natale offre. Basée au cœur de Marrakech, 
-                  notre équipe de spécialistes locaux en aventure apporte des décennies d'expérience combinée dans les sports de plein air et le tourisme.
+                  Raid Atlas est basé à Marrakech et organise des raids motorisés dans les paysages du Maroc :
+                  désert d’Agafay, plateaux de l’Atlas, villages berbères et, sur les raids longs, pistes du sud.
                 </p>
                 <p className="text-muted-foreground">
-                  Ce qui a commencé par de petites expéditions en groupe s'est transformé en l'entreprise d'aventure sportive la plus fiable du Maroc. 
-                  Nous avons guidé des milliers d'aventuriers à travers les montagnes de l'Atlas, à travers les dunes du désert, et dans 
-                  des expériences qui transforment les perspectives et créent des souvenirs durables.
+                  Les programmes publiés sur le site décrivent chaque journée : distances, étapes, repas prévus et type d’hébergement
+                  lorsqu’une nuit est incluse. Les détails opérationnels (disponibilités, composition du groupe, tarif) se confirment à la réservation.
                 </p>
                 <p className="text-foreground font-medium">
                   Chaque aventure que nous créons reflète notre profonde connexion à cette terre et notre engagement à partager 
@@ -179,7 +177,7 @@ export default function AboutPage() {
               <div className="relative overflow-hidden rounded-2xl shadow-2xl">
                 <Image
                   src="https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552728/2_fojbmu.png"
-                  alt="Raid Atlas - La première entreprise d'aventure du Maroc"
+                  alt="Paysage d’aventure Raid Atlas dans l’Atlas marocain"
                   width={600}
                   height={500}
                   className="w-full h-96 object-cover"
@@ -188,7 +186,7 @@ export default function AboutPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 <Badge className="absolute top-6 left-6 bg-primary/90 backdrop-blur-sm text-primary-foreground px-4 py-2 text-sm font-medium shadow-lg">
-                  Depuis 2018
+                  Marrakech
                 </Badge>
                 <div className="absolute bottom-6 left-6 text-white">
                   <p className="text-lg font-semibold mb-1">Montagnes de l'Atlas</p>
@@ -233,14 +231,14 @@ export default function AboutPage() {
             {[
               {
                 icon: Mountain,
-                title: "Expéditions Montagneuses",
-                description: "Treks multi-jours et aventures d'une journée à travers les plus hauts sommets du Maroc",
+                title: "Raids dans l’Atlas",
+                description: "Circuits quad et buggy sur pistes de montagne, villages et lacs, de 1 à plusieurs jours",
                 color: "primary"
               },
               {
                 icon: Globe,
-                title: "Raids Désertiques & Safaris",
-                description: "Quad, buggy et expéditions en chameau à travers les dunes dorées",
+                title: "Désert et sud marocain",
+                description: "Agafay près de Marrakech, et raids plus longs vers Drâa, Chegaga et Agafay",
                 color: "secondary"
               },
               {
@@ -251,8 +249,8 @@ export default function AboutPage() {
               },
               {
                 icon: Trophy,
-                title: "Aventures Luxe",
-                description: "Expériences premium avec camps de luxe et cuisine gastronomique",
+                title: "Nuits en raid",
+                description: "Selon le programme : auberge, riad, gîte ou bivouac, détaillés sur chaque fiche circuit",
                 color: "primary"
               }
             ].map((service, index) => (
@@ -311,7 +309,7 @@ export default function AboutPage() {
               les montagnes de l'Atlas et le désert du Sahara du Maroc offrent le décor parfait pour des aventures inoubliables.
             </p>
             <p className="text-lg font-medium text-foreground mb-10">
-              Rejoignez des milliers d'aventuriers qui ont découvert la magie du Maroc avec Raid Atlas.
+              Comparez les circuits quad et buggy, puis contactez l’équipe pour un devis.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

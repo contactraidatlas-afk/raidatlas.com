@@ -1,20 +1,13 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Nous Contacter - Raid Atlas | Support 24h/24, 7j/7",
+  title: "Contact et réservation",
   description:
-    "Contactez Raid Atlas pour toute question ou réservation. Support 24h/24, 7j/7. WhatsApp, téléphone, email. Basé à Marrakech, Maroc.",
-  keywords: [
-    "contact Raid Atlas",
-    "support aventure",
-    "réservation quad",
-    "Marrakech",
-    "assistance 24h/24",
-  ],
+    "Contactez Raid Atlas à Marrakech pour réserver un raid quad ou buggy. WhatsApp, téléphone et email.",
   openGraph: {
-    title: "Nous Contacter - Raid Atlas",
+    title: "Contact Raid Atlas",
     description:
-      "Contactez Raid Atlas pour toute question ou réservation. Support 24h/24, 7j/7.",
+      "Demandez un devis ou réservez un raid quad ou buggy au Maroc.",
     type: "website",
   },
   alternates: {

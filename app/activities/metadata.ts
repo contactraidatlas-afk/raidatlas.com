@@ -1,21 +1,13 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Toutes les Aventures - Quad & Buggy au Maroc | Raid Atlas",
+  title: "Raids quad et buggy au Maroc",
   description:
-    "Découvrez toutes nos aventures en quad et buggy au Maroc. Filtrez par type, durée et prix. Réservez votre expérience désertique unique avec Raid Atlas.",
-  keywords: [
-    "quad Maroc",
-    "buggy Maroc",
-    "tours désert",
-    "aventures Maroc",
-    "activités désert Marrakech",
-    "réservation quad",
-  ],
+    "Tous les raids Raid Atlas : quad et buggy de 1 à 5 jours, du désert d’Agafay à l’Atlas et au sud marocain.",
   openGraph: {
-    title: "Toutes les Aventures - Quad & Buggy au Maroc",
+    title: "Raids quad et buggy au Maroc",
     description:
-      "Découvrez toutes nos aventures en quad et buggy au Maroc. Filtrez par type, durée et prix.",
+      "Circuits quad et buggy depuis Marrakech : Agafay, Atlas et raids de plusieurs jours.",
     type: "website",
   },
   alternates: {

@@ -5,9 +5,10 @@ import { JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import Script from "next/script"
-import { headers } from "next/headers"
 import "./globals.css"
 import Footer from "@/components/footer"
+import { SITE_NAME, SITE_URL, SITE_LOGO, SITE_FAVICON, DEFAULT_OG_IMAGE, DEFAULT_OG_ALT, GOOGLE_ADS } from "@/lib/site"
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,108 +23,70 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 })
 
-export async function generateMetadata(): Promise<Metadata> {
-  const hdrs = headers()
-  const proto = hdrs.get("x-forwarded-proto") || "http"
-  const host = hdrs.get("x-forwarded-host") || hdrs.get("host") || "localhost:3000"
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || `${proto}://${host}`
-  const absoluteLogo = `${baseUrl}/logoagafay.png`
-  const absoluteOG = `${baseUrl}/Slides/1.png`
-  return {
-    title: "Raid Atlas - Aventures Désertiques & Quad au Maroc | Réservez Maintenant",
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Raid Atlas : quad et buggy depuis Marrakech",
+    template: "%s | Raid Atlas",
+  },
+  description:
+    "Raid Atlas organise des raids quad et buggy au départ de Marrakech. Désert d’Agafay, Atlas et circuits de plusieurs jours. Choisissez votre formule et demandez un devis.",
+  applicationName: SITE_NAME,
+  referrer: "origin-when-cross-origin",
+  publisher: SITE_NAME,
+  formatDetection: {
+    email: false,
+    telephone: false,
+    address: false,
+  },
+  openGraph: {
+    title: "Raid Atlas : quad et buggy depuis Marrakech",
     description:
-      "Vivez l'aventure désertique ultime avec Raid Atlas. Réservez des tours en quad, expériences désertiques et aventures marocaines authentiques. Qualité garantie, annulation gratuite, assistance 24h/7j. Quad ou buggy au Maroc.",
-    keywords: [
-      "quad Maroc",
-      "buggy Maroc",
-      "quad ou buggy Morocco",
-      "tours désert Maroc",
-      "Raid Atlas",
-      "aventures Maroc",
-      "activités désert",
-      "location quad Marrakech",
-      "Agafay desert",
-      "desert adventure Morocco",
+      "Organisateur de raids quad et buggy au départ de Marrakech : Agafay, Atlas et circuits de plusieurs jours.",
+    url: "/",
+    siteName: SITE_NAME,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: DEFAULT_OG_ALT,
+        type: "image/jpeg",
+      },
     ],
-    generator: "Mehdicodes",
-    applicationName: "Raid Atlas",
-    referrer: "origin-when-cross-origin",
-    creator: "Mehdi Codes",
-    publisher: "Raid Atlas",
-    formatDetection: {
-      email: false,
-      telephone: false,
-      address: false,
-    },
-    openGraph: {
-      title: "Raid Atlas - Aventures Désertiques & Quad au Maroc",
-      description:
-        "Vivez l'aventure désertique ultime avec Raid Atlas. Réservez des tours en quad, expériences désertiques et aventures marocaines authentiques.",
-      url: "/",
-      siteName: "Raid Atlas",
-      images: [
-        {
-          url: absoluteOG,
-          width: 1200,
-          height: 630,
-          alt: "Raid Atlas — Aventures Désertiques & Quad au Maroc",
-          type: "image/png",
-        },
-        {
-          url: absoluteLogo,
-          width: 512,
-          height: 512,
-          alt: "Raid Atlas Logo",
-          type: "image/png",
-        },
-      ],
-      locale: "fr_FR",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Raid Atlas - Aventures Désertiques & Quad au Maroc",
-      description:
-        "Vivez l'aventure désertique ultime avec Raid Atlas. Réservez des tours en quad, expériences désertiques et aventures marocaines authentiques.",
-      images: [absoluteOG],
-      creator: "@raidatlas",
-    },
-    icons: {
-      icon: [
-        { url: "/logo.svg", type: "image/png", sizes: "any" },
-        { url: "/logo.svg", type: "image/png", sizes: "192x192" },
-      ],
-      shortcut: ["/logo.svg"],
-      apple: [
-        { url: "/logo.svg", sizes: "180x180" },
-      ],
-      other: [
-        { rel: "mask-icon", url: "/logo.svg", color: "#1a1a1a" },
-      ],
-    },
-    robots: {
+    locale: "fr_FR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Raid Atlas : quad et buggy depuis Marrakech",
+    description:
+      "Organisateur de raids quad et buggy au départ de Marrakech : Agafay, Atlas et circuits de plusieurs jours.",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  icons: {
+    icon: [
+      { url: SITE_FAVICON, sizes: "any" },
+      { url: SITE_LOGO, type: "image/png" },
+    ],
+    shortcut: [SITE_FAVICON],
+    apple: [{ url: SITE_LOGO, type: "image/png" }],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
       index: true,
       follow: true,
-      nocache: false,
-      googleBot: {
-        index: true,
-        follow: true,
-        noimageindex: false,
-        "max-snippet": -1,
-        "max-image-preview": "large",
-        "max-video-preview": -1,
-      },
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
     },
-    alternates: {
-      canonical: "/",
-      languages: {
-        "fr-FR": "/fr",
-        "en-US": "/en",
-      },
-    },
-    metadataBase: new URL(baseUrl),
-    manifest: "/manifest.webmanifest",
-  }
+  },
+  alternates: {
+    canonical: "/",
+  },
+  manifest: "/manifest.webmanifest",
 }
 
 export default function RootLayout({
@@ -131,10 +94,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const hdrs = headers()
-  const proto = hdrs.get("x-forwarded-proto") || "http"
-  const host = hdrs.get("x-forwarded-host") || hdrs.get("host") || "localhost:3000"
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || `${proto}://${host}`
   return (
     <html lang="fr">
       <body className={`font-sans ${inter.variable} ${jetbrainsMono.variable}`}>
@@ -142,42 +101,25 @@ export default function RootLayout({
         <Footer />
         <Analytics />
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-17616410969"
-          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS.id}`}
+          strategy="lazyOnload"
         />
         <Script id="gtag-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', 'AW-17616410969');`}
+          gtag('config', '${GOOGLE_ADS.id}');`}
         </Script>
-        <Script id="gtag-conversion" strategy="afterInteractive">
-          {`gtag('event', 'conversion', {
-              'send_to': 'AW-17616410969/lK0-CNj_rawbENmylNBB',
-              'value': 1.0,
-              'currency': 'MAD',
-              'transaction_id': ''
-          });`}
-        </Script>
-        <Script
-          id="org-jsonld"
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Raid Atlas",
-              url: baseUrl,
-              logo: `${baseUrl}/logo.svg`,
-              contactPoint: [
-                {
-                  "@type": "ContactPoint",
-                  telephone: "+212601921044",
-                  contactType: "customer service",
-                  areaServed: "MA",
-                },
-              ],
-            }),
+            __html: JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c"),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd()).replace(/</g, "\\u003c"),
           }}
         />
       </body>

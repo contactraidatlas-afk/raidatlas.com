@@ -1,0 +1,61 @@
+{
+  "readyState": "complete",
+  "img": {
+    "complete": true,
+    "naturalWidth": 347,
+    "naturalHeight": 347,
+    "currentSrc": "http://127.0.0.1:3482/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdyhu6lnqr%2Fimage%2Fupload%2Fv1772552536%2F1_pawkve.jpg&w=1280&q=75",
+    "decoding": "async",
+    "fetchPriority": "high",
+    "loading": null,
+    "sizes": "100vw",
+    "srcset": "/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdyhu6lnqr%2Fimage%2Fupload%2Fv1772552536%2F1_pawkve.jpg&w=320&q=75 320w, /_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdyhu6lnqr%2Fimage%2Fupload%2Fv1772552536%2F1_pawkve.jpg&w=384&q=75 384w, /_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdyhu6lnqr%2Fimage%2Fupload%2Fv1772552536%2F1_pawkve.jpg&w=420&q=75 420w, /_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdyhu6lnqr%2Fimage%2Fupload%2Fv1772552536%2F1_pawkve.jpg&w=640&q=75 640w, ",
+    "widthAttr": null,
+    "heightAttr": null,
+    "clientWidth": 412,
+    "clientHeight": 823
+  },
+  "imgStyle": {
+    "opacity": "1",
+    "transform": "none",
+    "visibility": "visible",
+    "display": "block",
+    "objectFit": "cover",
+    "position": "absolute",
+    "willChange": "auto",
+    "filter": "none",
+    "contentVisibility": "visible"
+  },
+  "wrapStyle": null,
+  "overlayStyle": {
+    "opacity": "1",
+    "background": "linear-gradient(oklab(0 0 0 / 0.55) 0px, oklab(0 0 0 / 0.35) 50%, oklab(0 0 0 / 0.7) 100%)",
+    "zIndex": "10"
+  },
+  "lcpEntries": [],
+  "nav": {
+    "ttfb": 25,
+    "dcl": 429.5,
+    "load": 429.80000000074506
+  },
+  "heroResources": [
+    {
+      "name": "http://127.0.0.1:3482/_next/image?url=%2Flogo.png&w=256&q=75",
+      "duration": 38.70000000298023,
+      "transferSize": 8660,
+      "decodedBodySize": 8360,
+      "startTime": 39.5,
+      "responseEnd": 78.20000000298023,
+      "initiatorType": "link"
+    },
+    {
+      "name": "http://127.0.0.1:3482/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdyhu6lnqr%2Fimage%2Fupload%2Fv1772552536%2F1_pawkve.jpg&w=1280&q=75",
+      "duration": 57.30000000074506,
+      "transferSize": 199149,
+      "decodedBodySize": 198849,
+      "startTime": 40.100000001490116,
+      "responseEnd": 97.40000000223517,
+      "initiatorType": "link"
+    }
+  ]
+}

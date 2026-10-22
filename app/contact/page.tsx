@@ -8,7 +8,6 @@ import {
   MapPin, 
   Phone, 
   Mail, 
-  Clock, 
   MessageCircle, 
   Calendar, 
   Star, 
@@ -67,9 +66,8 @@ export default function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.8 }}
           >
-            Prêt à découvrir les paysages les plus spectaculaires du Maroc ? Nos spécialistes en aventure sont là pour créer 
-            l'expédition parfaite adaptée à vos rêves. Des treks en montagne de l'Atlas aux raids du désert du Sahara, 
-            rendons votre aventure inoubliable.
+            Pour un devis, une date ou une question sur un raid quad ou buggy, contactez Raid Atlas à Marrakech
+            par WhatsApp, téléphone ou email.
           </motion.p>
 
           {/* Quick Contact Options */}
@@ -139,7 +137,7 @@ export default function ContactPage() {
                 icon: Phone,
                 title: "Appelez-Nous Directement",
                 primary: "+212 601 921 044",
-                secondary: "Disponible 8h - 20h quotidiennement",
+                secondary: "+212 601 921 044",
                 description: "Parlez directement avec nos spécialistes en aventure",
                 action: "tel:+212601921044",
                 color: "primary"
@@ -148,7 +146,7 @@ export default function ContactPage() {
                 icon: MessageCircle,
                 title: "Chat WhatsApp",
                 primary: "Réponse Instantanée",
-                secondary: "Disponible 24h/24, 7j/7",
+                secondary: "+212 601 921 044",
                 description: "Réponses rapides à vos questions d'aventure",
                 action: "https://wa.me/+212601921044",
                 color: "secondary"
@@ -157,7 +155,7 @@ export default function ContactPage() {
                 icon: Mail,
                 title: "Support par Email",
                 primary: "contactraidatlas@gmail.com",
-                secondary: "Réponse dans les 4 heures",
+                secondary: "contactraidatlas@gmail.com",
                 description: "Planification détaillée du voyage et informations",
                 action: "mailto:contactraidatlas@gmail.com",
                 color: "accent"
@@ -246,10 +244,10 @@ export default function ContactPage() {
               {/* Trust Indicators */}
               <div className="grid sm:grid-cols-2 gap-6 mb-8">
                 {[
-                  { icon: Star, title: "Note 4.9/5", subtitle: "De plus de 1 000 avis" },
-                  { icon: Shield, title: "Agréé et Assuré", subtitle: "Couverture de protection complète" },
-                  { icon: Users, title: "10 000+ Aventuriers", subtitle: "Guidés avec succès" },
-                  { icon: Award, title: "6 Ans d'Expérience", subtitle: "En tourisme d'aventure" }
+                  { icon: Star, title: "Quad et buggy", subtitle: "Circuits de 1 à 5 jours" },
+                  { icon: Shield, title: "Briefing et encadrement", subtitle: "Selon le programme du raid" },
+                  { icon: Users, title: "Départ Marrakech", subtitle: "Transferts indiqués sur chaque fiche" },
+                  { icon: Award, title: "Devis sur demande", subtitle: "WhatsApp, téléphone ou email" }
                 ].map((trust, index) => (
                   <motion.div
                     key={index}
@@ -277,17 +275,13 @@ export default function ContactPage() {
                     <MapPin className="h-6 w-6 text-accent" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold mb-2">Visitez Notre Bureau</h3>
+                    <h3 className="text-xl font-semibold mb-2">Marrakech, Maroc</h3>
                     <p className="text-muted-foreground mb-2">
-                      Marrakech, Maroc
+                      Point de départ des raids quad et buggy Raid Atlas
                     </p>
                     <p className="text-sm text-muted-foreground mb-4">
-                      Porte d'entrée vers les aventures des montagnes de l'Atlas et du désert du Sahara
+                      Contactez-nous par téléphone, WhatsApp ou email pour confirmer un rendez-vous ou un départ.
                     </p>
-                    <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                      <Clock className="h-4 w-4" />
-                      <span>Ouvert quotidiennement : 8h00 - 20h00</span>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -379,7 +373,7 @@ export default function ContactPage() {
               </div>
               <div className="flex items-center space-x-2">
                 <MapPin className="h-4 w-4 text-primary" />
-                <span>3 heures vers le désert du Sahara</span>
+                <span>Raids de plusieurs jours vers Chegaga</span>
               </div>
               <div className="flex items-center space-x-2">
                 <MapPin className="h-4 w-4 text-primary" />

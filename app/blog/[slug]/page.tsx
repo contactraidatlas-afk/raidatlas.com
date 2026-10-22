@@ -7,6 +7,8 @@ import { blogPosts } from "@/data/blog"
 import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
 import { Navigation } from "@/components/navigation"
+import { articleJsonLd, relatedActivitiesForBlog } from "@/lib/seo"
+import Script from "next/script"
 
 type Props = {
 	params: { slug: string }
@@ -23,17 +25,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 	if (!post) {
 		return {
-			title: "Article non trouvé - Raid Atlas",
+			title: "Article introuvable",
+			robots: { index: false, follow: false },
 		}
 	}
 
 	return {
-		title: `${post.title} - Blog Raid Atlas`,
+		title: { absolute: `${post.title} | Raid Atlas` },
 		description: post.metaDescription,
-		keywords: post.metaKeywords,
 		openGraph: {
 			title: post.title,
 			description: post.metaDescription,
+			url: `/blog/${post.slug}`,
 			images: [
 				{
 					url: post.image,
@@ -43,7 +46,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 				},
 			],
 			type: "article",
-			publishedTime: post.date,
 			authors: [post.author],
 			tags: post.tags,
 		},
@@ -52,6 +54,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			title: post.title,
 			description: post.metaDescription,
 			images: [post.image],
+		},
+		alternates: {
+			canonical: `/blog/${post.slug}`,
 		},
 	}
 }
@@ -66,9 +71,25 @@ export default function BlogPostPage({ params }: Props) {
 	const relatedPosts = blogPosts
 		.filter((p) => p.id !== post.id && p.category === post.category)
 		.slice(0, 3)
+	const relatedRaids = relatedActivitiesForBlog(post.slug)
 
 	return (
 		<>
+			<Script
+				id="article-jsonld"
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(
+						articleJsonLd({
+							title: post.title,
+							description: post.metaDescription,
+							slug: post.slug,
+							image: post.image,
+							author: post.author,
+						}),
+					),
+				}}
+			/>
 			<Navigation />
 			<div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
 			{/* Hero Section */}
@@ -144,9 +165,9 @@ export default function BlogPostPage({ params }: Props) {
 								components={
 									{
 										h1: ({ children }) => (
-											<h1 className="text-4xl font-bold mt-12 mb-6 text-gray-900">
+											<h2 className="text-3xl font-bold mt-12 mb-6 text-gray-900">
 												{children}
-											</h1>
+											</h2>
 										),
 										h2: ({ children }) => (
 											<h2 className="text-3xl font-bold mt-10 mb-5 text-gray-900">
@@ -182,6 +203,14 @@ export default function BlogPostPage({ params }: Props) {
 										),
 										li: ({ children }) => (
 											<li className="ml-4">{children}</li>
+										),
+										a: ({ href, children }) => (
+											<a
+												href={href}
+												className="text-[#b8860b] font-medium underline underline-offset-2 hover:text-[#9a7109]"
+											>
+												{children}
+											</a>
 										),
 										strong: ({ children }) => (
 											<strong className="font-bold text-gray-900">
@@ -248,6 +277,29 @@ export default function BlogPostPage({ params }: Props) {
 					</div>
 				</div>
 			</article>
+
+			{relatedRaids.length > 0 && (
+				<section className="py-16 bg-white">
+					<div className="container mx-auto px-4">
+						<h2 className="text-3xl font-bold mb-8 text-center">Circuits correspondants</h2>
+						<div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+							{relatedRaids.map((raid) => (
+								<Link
+									key={raid.id}
+									href={`/activities/${raid.slug ?? raid.id}`}
+									className="border border-gray-200 rounded-xl p-6 hover:border-[#b8860b] transition-colors"
+								>
+									<p className="text-sm font-semibold text-[#b8860b] mb-2">
+										{raid.type} · {raid.duration}
+									</p>
+									<h3 className="text-lg font-bold mb-2">{raid.title}</h3>
+									<p className="text-gray-600 text-sm line-clamp-3">{raid.shortDescription}</p>
+								</Link>
+							))}
+						</div>
+					</div>
+				</section>
+			)}
 
 			{/* Related Posts */}
 			{relatedPosts.length > 0 && (

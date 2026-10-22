@@ -36,7 +36,7 @@ export function Navigation() {
             </div>
             <div className="flex items-center space-x-2">
               <Clock className="h-4 w-4" />
-              <span>Ouvert 24h/7j</span>
+              <span>Raids quad et buggy</span>
             </div>
           </div>
           <div className="flex items-center space-x-4">
@@ -62,18 +62,20 @@ export function Navigation() {
             {/* Logo Section */}
             <Link href="/" className="flex items-center space-x-3 group">
               <div className="relative">
-                <Image 
-                  src="/logo.svg" 
-                  alt="Raid Atlas Logo" 
-                  width={80} 
-                  height={80} 
-                  className="h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-105" 
+                <Image
+                  src="/logo.png"
+                  alt="Raid Atlas Logo"
+                  width={80}
+                  height={80}
+                  priority
+                  sizes="64px"
+                  className="h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <div className="hidden sm:block">
-                <h1 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                <span className="block text-xl font-bold text-foreground group-hover:text-primary transition-colors">
                   RAID ATLAS
-                </h1>
+                </span>
                 <p className="text-xs text-muted-foreground uppercase tracking-wider">
                   Aventure & Sport
                 </p>

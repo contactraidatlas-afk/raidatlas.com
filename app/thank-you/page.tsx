@@ -1,5 +1,7 @@
 "use client"
+import { Suspense } from "react"
 import { Navigation } from "@/components/navigation"
+import { AdsInquiryConversion } from "@/components/ads-inquiry-conversion"
 import { StickyButtons } from "@/components/sticky-buttons"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -25,6 +27,9 @@ import { motion } from "framer-motion"
 export default function BookingConfirmationPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/10 to-card/20">
+      <Suspense fallback={null}>
+        <AdsInquiryConversion />
+      </Suspense>
       <Navigation />
 
       <motion.div 
@@ -50,7 +55,7 @@ export default function BookingConfirmationPage() {
             
             <Badge className="bg-primary/10 text-primary border-primary/20 px-4 py-2 mb-6">
               <Mountain className="h-4 w-4 mr-2" />
-              Aventure Confirmée
+              Demande reçue
             </Badge>
             
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground via-primary to-secondary bg-clip-text text-transparent">
@@ -141,16 +146,16 @@ export default function BookingConfirmationPage() {
                   >
                     <div className="flex items-center space-x-3 mb-4">
                       <Shield className="h-6 w-6 text-primary" />
-                      <h3 className="text-lg font-semibold text-foreground">Garantie d'Aventure</h3>
+                      <h3 className="text-lg font-semibold text-foreground">Prochaines étapes</h3>
                     </div>
                     <div className="grid sm:grid-cols-2 gap-3 text-sm">
                       {[
-                        "Annulation gratuite jusqu'à 24 heures",
-                        "Prise en charge à l'hôtel depuis Marrakech incluse",
-                        "Équipement professionnel et assurance",
-                        "Garantie météorologique - nous reprogrammons si dangereux",
-                        "Guides locaux experts certifiés",
-                        "Support d'urgence 24h/24, 7j/7 inclus"
+                        "L’équipe confirme la demande par email ou WhatsApp",
+                        "Le tarif et les disponibilités sont précisés avant paiement",
+                        "Les inclus figurent sur la fiche du circuit choisi",
+                        "Transferts, repas et nuits selon le programme publié",
+                        "Briefing et prise en main le jour du départ",
+                        "Contact : +212 601 921 044"
                       ].map((item, index) => (
                         <div key={index} className="flex items-center space-x-2">
                           <CheckCircle className="h-4 w-4 text-primary flex-shrink-0" />
@@ -243,10 +248,10 @@ export default function BookingConfirmationPage() {
                   </h3>
                   <div className="space-y-4">
                     {[
-                      { icon: Star, title: "Note 4.9/5", subtitle: "Plus de 1 000 avis" },
-                      { icon: Users, title: "10 000+ Aventuriers", subtitle: "Guidés avec succès" },
-                      { icon: Shield, title: "Agréé et Assuré", subtitle: "Protection complète" },
-                      { icon: Clock, title: "6 Ans d'Expérience", subtitle: "Tourisme d'aventure" }
+                      { icon: Star, title: "Quad et buggy", subtitle: "Circuits 1 à 5 jours" },
+                      { icon: Users, title: "Départ Marrakech", subtitle: "Transferts selon programme" },
+                      { icon: Shield, title: "Encadrement", subtitle: "Briefing avant chaque raid" },
+                      { icon: Clock, title: "Prochaine étape", subtitle: "Confirmation par l’équipe" }
                     ].map((trust, index) => (
                       <div key={index} className="flex items-center space-x-3">
                         <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">

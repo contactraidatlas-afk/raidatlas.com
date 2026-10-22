@@ -26,7 +26,8 @@ export async function POST(req: NextRequest) {
 
     await transporter.sendMail(mailOptions)
     return Response.json({ message: "Message envoyé avec succès !" }, { status: 200 })
-  } catch (error: any) {
-    return Response.json({ error: error.message || "Échec de l'envoi du message." }, { status: 500 })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Échec de l'envoi du message."
+    return Response.json({ error: message }, { status: 500 })
   }
 }

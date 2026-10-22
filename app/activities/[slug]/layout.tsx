@@ -1,77 +1,101 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { headers } from "next/headers"
 import allActivities from "@/data/activities.json"
+import {
+  activityPath,
+  activitySeoDescription,
+  activitySeoTitle,
+  breadcrumbJsonLd,
+  findActivityBySlug,
+  touristTripJsonLd,
+} from "@/lib/seo"
 
-type Activity = {
-  id: string
-  slug: string
-  title: string
-  shortDescription: string
-  duration: string
-  srcImage: string
+function jsonLdScript(data: unknown, id: string) {
+  return (
+    <script
+      key={id}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
+    />
+  )
 }
 
-const activitiesData: Activity[] = (allActivities as any[]).map((a: any) => ({
-  id: a.id,
-  slug: a.slug ?? a.id,
-  title: a.title,
-  shortDescription: a.shortDescription,
-  duration: a.duration,
-  srcImage: (a as any).srcImage,
-}))
+export function generateStaticParams() {
+  return (allActivities as { slug?: string; id: string }[]).map((activity) => ({
+    slug: activity.slug ?? activity.id,
+  }))
+}
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const hdrs = headers()
-  const proto = hdrs.get("x-forwarded-proto") || "http"
-  const host = hdrs.get("x-forwarded-host") || hdrs.get("host") || "localhost:3000"
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || `${proto}://${host}`
-  const activity = activitiesData.find((a) => a.slug === params.slug)
-  const baseTitle = "Raid Atlas"
+  const activity = findActivityBySlug(params.slug)
 
   if (!activity) {
     return {
-      title: `${baseTitle} — Activity not found`,
-      description: "Discover quad biking and desert experiences in the Raid Atlas, Morocco.",
-      alternates: { canonical: `/activities/${params.slug}` },
+      title: "Circuit introuvable",
+      robots: { index: false, follow: false },
     }
   }
 
-  const title = `${activity.title} | ${baseTitle}`
-  const description = activity.shortDescription || `Enjoy a ${activity.duration} experience in the Raid Atlas.`
-  const absoluteImage = activity.srcImage.startsWith("http")
-    ? activity.srcImage
-    : `${baseUrl}${activity.srcImage.startsWith("/") ? "" : "/"}${activity.srcImage}`
+  const title = activitySeoTitle(activity)
+  const description = activitySeoDescription(activity)
+  const path = activityPath(activity)
 
   return {
-    title,
+    title: { absolute: `${title} | Raid Atlas` },
     description,
     openGraph: {
       title,
       description,
-      url: `/activities/${activity.slug}`,
-      type: "article",
-      images: [
-        {
-          url: absoluteImage,
-          width: 1200,
-          height: 630,
-          alt: activity.title,
-        },
-      ],
+      url: path,
+      type: "website",
+      images: activity.srcImage
+        ? [
+            {
+              url: activity.srcImage,
+              width: 1200,
+              height: 630,
+              alt: activity.title,
+            },
+          ]
+        : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteImage],
+      images: activity.srcImage ? [activity.srcImage] : undefined,
     },
     alternates: {
-      canonical: `/activities/${activity.slug}`,
+      canonical: path,
     },
   }
 }
 
-export default function ActivitySlugLayout({ children }: { children: React.ReactNode }) {
-  return children
+export default function ActivitySlugLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: { slug: string }
+}) {
+  const activity = findActivityBySlug(params.slug)
+  const jsonLd = activity
+    ? [
+        breadcrumbJsonLd([
+          { name: "Accueil", path: "/" },
+          { name: "Raids", path: "/activities" },
+          { name: activity.title, path: activityPath(activity) },
+        ]),
+        touristTripJsonLd(activity),
+      ]
+    : []
+
+  return (
+    <>
+      {jsonLd.map((data, index) => jsonLdScript(data, `activity-jsonld-${index}`))}
+      {children}
+    </>
+  )
 }

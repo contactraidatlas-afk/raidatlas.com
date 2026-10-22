@@ -1,0 +1,7 @@
+const html = await fetch("http://127.0.0.1:3520/activities/raid-buggy-1-jour").then((r) => r.text())
+const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[0].slice(0, 180))
+const ld = [...html.matchAll(/ld\+json[\s\S]{0,80}/gi)].map((m) => m[0])
+const breadcrumb = html.includes("BreadcrumbList")
+const trip = html.includes("TouristTrip")
+const org = html.includes("TravelAgency") || html.includes("Organization")
+console.log(JSON.stringify({ breadcrumb, trip, org, ld: ld.slice(0, 6), scriptCount: scripts.length, scripts: scripts.filter((s) => /ld\+json|Tourist|Breadcrumb|Travel/.test(s)).slice(0, 6) }, null, 2))

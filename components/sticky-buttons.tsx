@@ -22,12 +22,7 @@ export function StickyButtons() {
   }
 
   return (
-    <motion.div 
-      className="fixed bottom-6 right-6 z-50 flex flex-col items-end space-y-3"
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.5, delay: 1 }}
-    >
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end space-y-3 w-16">
       {/* Scroll to Top Button */}
       <AnimatePresence>
         {showScrollTop && (
@@ -62,7 +57,6 @@ export function StickyButtons() {
             className="rounded-full w-16 h-16 p-0 shadow-2xl hover:shadow-2xl transition-all duration-500 bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white relative overflow-hidden group"
             aria-label="Options de contact"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse"></div>
             <motion.div
               animate={{ rotate: isExpanded ? 45 : 0 }}
               transition={{ duration: 0.3 }}
@@ -178,6 +172,6 @@ export function StickyButtons() {
           </motion.div>
         )}
       </div>
-    </motion.div>
+    </div>
   )
 }
