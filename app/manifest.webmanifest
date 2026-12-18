@@ -10,39 +10,25 @@
   "theme_color": "#1a1a1a",
   "icons": [
     {
-      "src": "/logo.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/logo.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/logo.png",
-      "sizes": "192x192",
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
   ],
   "categories": ["travel", "lifestyle"],
-  "screenshots": [
-    {
-      "src": "/Slides/1.png",
-      "sizes": "540x720",
-      "type": "image/png",
-      "form_factor": "narrow"
-    },
-    {
-      "src": "/Slides/2.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide"
-    }
-  ],
   "shortcuts": [
     {
       "name": "Réserver une Aventure",
@@ -51,7 +37,7 @@
       "url": "/activities",
       "icons": [
         {
-          "src": "/logo.png",
+          "src": "/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -63,7 +49,7 @@
       "url": "/contact",
       "icons": [
         {
-          "src": "/logo.png",
+          "src": "/icon-192.png",
           "sizes": "192x192"
         }
       ]

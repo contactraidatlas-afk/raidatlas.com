@@ -14,6 +14,15 @@ const nextConfig = {
       },
     ],
   },
+  // Old language-prefixed URLs that Google still crawls (reported as 404 in Search Console).
+  // The site is French-only, so both go to the homepage.
+  async redirects() {
+    return [
+      { source: "/fr", destination: "/", permanent: true },
+      { source: "/fr/:path*", destination: "/:path*", permanent: true },
+      { source: "/en", destination: "/", permanent: true },
+    ]
+  },
 }
 
 export default nextConfig

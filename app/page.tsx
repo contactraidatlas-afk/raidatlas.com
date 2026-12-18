@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { StickyButtons } from "@/components/sticky-buttons"
 import { ActivityCard } from "@/components/activity-card"
@@ -11,6 +12,11 @@ import Link from "next/link"
 import Image from "next/image"
 import allActivities from "@/data/activities.json"
 import { blogPosts } from "@/data/blog"
+
+// Title, description and social tags come from app/layout.tsx; only the canonical is page-specific.
+export const metadata: Metadata = {
+	alternates: { canonical: "/" },
+}
 
 type Activity = {
 	id: string

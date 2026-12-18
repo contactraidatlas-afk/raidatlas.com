@@ -3,6 +3,7 @@
     "id": "quad-1-jour",
     "slug": "quad-1-jour-marrakech-agafay",
     "title": "Raid Quad 1 Jour – Désert d’Agafay & Villages Berbères",
+    "seoTitle": "Raid quad 1 jour à Agafay depuis Marrakech",
     "duration": "1 jour (sans nuitée)",
     "nights": "0",
     "type": "Quad",
@@ -10,7 +11,7 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
-    "seoDescription": "Excursion quad à Marrakech : désert d’Agafay, villages berbères, déjeuner au lac Lalla Takerkoust et plateau du Kik. Transfert et guide inclus. Devis sur demande.",
+    "seoDescription": "Excursion quad à Marrakech : Agafay, villages berbères, déjeuner au lac Lalla Takerkoust et plateau du Kik. Transfert et guide inclus. Devis sur demande.",
     "shortDescription": "Une journée complète en quad depuis Marrakech : désert d’Agafay, villages berbères, lac Lalla Takerkoust et plateau du Kik.",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772561830/15_uobyxy.jpg",
     "gallery": [
@@ -74,6 +75,7 @@
     "id": "quad-2-jours",
     "slug": "raid-quad-2-jours-marrakech-atlas-agafay",
     "title": "Raid Quad 2 Jours – Atlas & Désert d’Agafay",
+    "seoTitle": "Raid quad 2 jours : Atlas et Agafay depuis Marrakech",
     "duration": "2 jours",
     "nights": "1 nuit",
     "type": "Quad",
@@ -81,6 +83,7 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
+    "seoDescription": "Raid quad de 2 jours depuis Marrakech : désert d’Agafay, plateau du Kik et villages berbères de l’Atlas, nuit en auberge. Transferts et guide inclus.",
     "shortDescription": "Deux jours d’aventure en quad entre désert, villages berbères et montagnes de l’Atlas avec une nuit en auberge typique.",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772561759/2_iiqogf.jpg",
     "gallery": [
@@ -164,6 +167,7 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
+    "seoDescription": "Raid quad de 3 jours dans le Haut Atlas : Agafay, vallée de N’fis, Toulkine, Adassil et barrage de Taskourte. 2 nuits en demi-pension, transferts inclus.",
     "shortDescription": "Le grand classique : Haut Atlas → Adassil → Barrage Taskourte → Désert d’Agafay — immersion complète.",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772561769/4_rjuaeb.jpg",
     "gallery": [
@@ -245,6 +249,7 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
+    "seoDescription": "Raid quad de 4 jours : Agafay, Haut Atlas, forêts de Tamanzalou et nuit à Ounagha près d’Essaouira. 3 nuits en demi-pension, transferts inclus.",
     "shortDescription": "Prolongation du 3 jours avec exploration des hauts plateaux et une nuit à Ounagha (zone côtière proche d’Essaouira).",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772561826/14_gttq0f.jpg",
     "gallery": [
@@ -324,7 +329,7 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
-    "seoDescription": "Raid quad de 5 jours : Zagora, dunes d’Erg Chegaga et retour à Agafay. Transfert inclus Marrakech → Ouarzazate, où commencent les étapes en quad. Vols et nuits à Marrakech non inclus.",
+    "seoDescription": "Raid quad de 5 jours : Zagora, Erg Chegaga et retour à Agafay. Transfert Marrakech → Ouarzazate inclus ; vols et nuits à Marrakech non inclus.",
     "shortDescription": "Grand raid du sud en quad : Ouarzazate, vallée du Drâa, Zagora, Erg Lihoudi, Erg Chegaga, Lac Iriki, Taliouine, puis retour par le Haut Atlas jusqu’au désert d’Agafay.",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686779/be1075e9-a95a-4ebd-b593-3ac168f970ae_xhjngp.jpg",
     "gallery": [
@@ -509,6 +514,7 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
+    "seoDescription": "Raid buggy de 2 jours depuis Marrakech : Agafay, plateau du Kik et vallée de N’fis, nuit en maison d’hôtes en demi-pension. Transferts inclus.",
     "shortDescription": "Deux jours en buggy : Agafay → Plateau du Kik → Vallée de N’fis — nuit en maison d’hôtes.",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552644/1_qrs1gt.jpg",
     "gallery": [
@@ -644,6 +650,7 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
+    "seoDescription": "Raid buggy de 4 jours : Agafay, Haut Atlas, Toulkine et Adassil, puis nuit à Ounagha et journée vers Essaouira. 3 nuits en demi-pension.",
     "shortDescription": "Extension 4 jours : Atlas + nuit à Ounagha (proche Essaouira) — mix montagne & côte.",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552698/1_bl7vwl.jpg",
     "gallery": [
@@ -703,7 +710,7 @@
     "startLocation": "Marrakech",
     "endLocation": "Marrakech",
     "price": "Sur demande",
-    "seoDescription": "Raid buggy de 5 jours au Maroc : Zagora, dunes d’Erg Chegaga et retour à Agafay. Transfert inclus Marrakech → Ouarzazate, où commencent les étapes en buggy. Vols et nuits à Marrakech non inclus.",
+    "seoDescription": "Raid buggy de 5 jours : Zagora, Erg Chegaga et retour à Agafay. Transfert Marrakech → Ouarzazate inclus ; vols et nuits à Marrakech non inclus.",
     "shortDescription": "Raid de 5 jours en buggy dans le sud marocain : Ouarzazate, vallée du Drâa, Zagora, Erg Lihoudi, Erg Chegaga, Lac Iriki, Taliouine, puis retour par le Haut Atlas jusqu’à Agafay.",
     "srcImage": "https://res.cloudinary.com/dyhu6lnqr/image/upload/v1792686797/72bc3fcf-f30e-46cb-ae38-8a3739f84c2b_x3zdmo.jpg",
     "gallery": [

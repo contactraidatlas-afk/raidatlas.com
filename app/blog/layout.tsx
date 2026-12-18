@@ -1,29 +1,13 @@
 import type { Metadata } from "next"
-import { DEFAULT_OG_ALT, DEFAULT_OG_IMAGE } from "@/lib/site"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog quad et buggy au Maroc",
+  socialTitle: "Blog Raid Atlas — guides quad et buggy au Maroc",
   description:
     "Guides pour préparer un raid quad ou buggy au Maroc : Agafay, Atlas, choix du véhicule, saison, sécurité et conseils pratiques.",
-  openGraph: {
-    title: "Blog Raid Atlas — guides quad et buggy au Maroc",
-    description:
-      "Conseils et guides pour choisir et préparer un raid quad ou buggy au Maroc.",
-    url: "/blog",
-    type: "website",
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: DEFAULT_OG_ALT,
-      },
-    ],
-  },
-  alternates: {
-    canonical: "/blog",
-  },
-}
+  path: "/blog",
+})
 
 export default function BlogLayout({
   children,

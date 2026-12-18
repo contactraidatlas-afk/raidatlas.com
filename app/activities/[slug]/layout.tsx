@@ -7,6 +7,8 @@ import {
   activitySeoTitle,
   breadcrumbJsonLd,
   findActivityBySlug,
+  jsonLdHtml,
+  pageMetadata,
   touristTripJsonLd,
 } from "@/lib/seo"
 
@@ -16,7 +18,7 @@ function jsonLdScript(data: unknown, id: string) {
       key={id}
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+        __html: jsonLdHtml(data),
       }}
     />
   )
@@ -38,39 +40,13 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     }
   }
 
-  const title = activitySeoTitle(activity)
-  const description = activitySeoDescription(activity)
-  const path = activityPath(activity)
-
-  return {
-    title: { absolute: `${title} | Raid Atlas` },
-    description,
-    openGraph: {
-      title,
-      description,
-      url: path,
-      type: "website",
-      images: activity.srcImage
-        ? [
-            {
-              url: activity.srcImage,
-              width: 1200,
-              height: 630,
-              alt: activity.title,
-            },
-          ]
-        : undefined,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: activity.srcImage ? [activity.srcImage] : undefined,
-    },
-    alternates: {
-      canonical: path,
-    },
-  }
+  return pageMetadata({
+    title: activitySeoTitle(activity),
+    description: activitySeoDescription(activity),
+    path: activityPath(activity),
+    image: activity.srcImage,
+    imageAlt: activity.title,
+  })
 }
 
 export default function ActivitySlugLayout({

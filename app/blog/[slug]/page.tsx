@@ -7,8 +7,14 @@ import { blogPosts } from "@/data/blog"
 import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
 import { Navigation } from "@/components/navigation"
-import { articleJsonLd, relatedActivitiesForBlog } from "@/lib/seo"
-import Script from "next/script"
+import {
+	articleJsonLd,
+	breadcrumbJsonLd,
+	frenchDateToIso,
+	jsonLdHtml,
+	pageMetadata,
+	relatedActivitiesForBlog,
+} from "@/lib/seo"
 
 type Props = {
 	params: { slug: string }
@@ -30,35 +36,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		}
 	}
 
-	return {
-		title: { absolute: `${post.title} | Raid Atlas` },
+	const published = frenchDateToIso(post.date)
+	return pageMetadata({
+		title: post.seoTitle ?? post.title,
+		socialTitle: post.title,
 		description: post.metaDescription,
-		openGraph: {
-			title: post.title,
-			description: post.metaDescription,
-			url: `/blog/${post.slug}`,
-			images: [
-				{
-					url: post.image,
-					width: 1200,
-					height: 630,
-					alt: post.title,
-				},
-			],
-			type: "article",
+		path: `/blog/${post.slug}`,
+		image: post.image,
+		imageAlt: post.title,
+		type: "article",
+		article: {
+			publishedTime: published,
+			modifiedTime: published,
 			authors: [post.author],
 			tags: post.tags,
 		},
-		twitter: {
-			card: "summary_large_image",
-			title: post.title,
-			description: post.metaDescription,
-			images: [post.image],
-		},
-		alternates: {
-			canonical: `/blog/${post.slug}`,
-		},
-	}
+	})
 }
 
 export default function BlogPostPage({ params }: Props) {
@@ -72,24 +65,35 @@ export default function BlogPostPage({ params }: Props) {
 		.filter((p) => p.id !== post.id && p.category === post.category)
 		.slice(0, 3)
 	const relatedRaids = relatedActivitiesForBlog(post.slug)
+	const published = frenchDateToIso(post.date)
+	// Plain <script> tags so the structured data is in the server HTML (next/script injects it client-side).
+	const jsonLd = [
+		articleJsonLd({
+			title: post.title,
+			description: post.metaDescription,
+			slug: post.slug,
+			image: post.image,
+			datePublished: published,
+			author: post.author,
+			section: post.category,
+			keywords: post.tags,
+		}),
+		breadcrumbJsonLd([
+			{ name: "Accueil", path: "/" },
+			{ name: "Blog", path: "/blog" },
+			{ name: post.title, path: `/blog/${post.slug}` },
+		]),
+	]
 
 	return (
 		<>
-			<Script
-				id="article-jsonld"
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: JSON.stringify(
-						articleJsonLd({
-							title: post.title,
-							description: post.metaDescription,
-							slug: post.slug,
-							image: post.image,
-							author: post.author,
-						}),
-					),
-				}}
-			/>
+			{jsonLd.map((data, index) => (
+				<script
+					key={`blog-jsonld-${index}`}
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: jsonLdHtml(data) }}
+				/>
+			))}
 			<Navigation />
 			<div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
 			{/* Hero Section */}
@@ -122,7 +126,7 @@ export default function BlogPostPage({ params }: Props) {
 						<div className="flex flex-wrap gap-6 text-white/90">
 							<div className="flex items-center gap-2">
 								<Calendar className="w-5 h-5" />
-								<span>{post.date}</span>
+								{published ? <time dateTime={published}>{post.date}</time> : <span>{post.date}</span>}
 							</div>
 							<div className="flex items-center gap-2">
 								<Clock className="w-5 h-5" />

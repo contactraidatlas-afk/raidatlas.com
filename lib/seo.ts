@@ -1,10 +1,104 @@
+import type { Metadata } from "next"
 import allActivities from "@/data/activities.json"
-import { SITE_LOGO, SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/site"
+import { SITE_LOGO, SITE_NAME, SITE_URL, SITE_LOCALE, DEFAULT_OG_IMAGE, DEFAULT_OG_ALT, CONTACT } from "@/lib/site"
+
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`
+export const WEBSITE_ID = `${SITE_URL}/#website`
+
+/** Google shows roughly 60 characters of a title; drop the brand suffix when it would be cut off. */
+const TITLE_MAX = 60
+export function withBrand(title: string): string {
+  const branded = `${title} | ${SITE_NAME}`
+  return branded.length <= TITLE_MAX ? branded : title
+}
+
+/**
+ * A 1200x630 crop for link previews. Cloudinary images are cropped on the fly so the
+ * declared size is the real one; local images are assumed to be 1200x630 already.
+ */
+export function socialImage(src: string | undefined): string {
+  if (!src) return DEFAULT_OG_IMAGE
+  const marker = "/image/upload/"
+  if (src.includes("res.cloudinary.com") && src.includes(marker)) {
+    return src.replace(marker, `${marker}c_fill,g_auto,w_1200,h_630,q_auto,f_jpg/`)
+  }
+  return src
+}
+
+/**
+ * Page metadata with complete Open Graph and Twitter tags. Next.js replaces (does not merge)
+ * a parent's openGraph/twitter objects, so every page must restate site name, locale and image.
+ */
+export function pageMetadata(input: {
+  title: string
+  description: string
+  path: string
+  socialTitle?: string
+  image?: string
+  imageAlt?: string
+  type?: "website" | "article"
+  article?: { publishedTime?: string; modifiedTime?: string; authors?: string[]; tags?: string[] }
+}): Metadata {
+  const image = socialImage(input.image)
+  const alt = input.imageAlt ?? (input.image ? input.title : DEFAULT_OG_ALT)
+  const socialTitle = input.socialTitle ?? input.title
+  return {
+    title: { absolute: withBrand(input.title) },
+    description: input.description,
+    alternates: { canonical: input.path },
+    openGraph: {
+      title: socialTitle,
+      description: input.description,
+      url: input.path,
+      siteName: SITE_NAME,
+      locale: SITE_LOCALE,
+      images: [{ url: image, width: 1200, height: 630, alt }],
+      ...(input.type === "article"
+        ? { type: "article" as const, ...input.article }
+        : { type: "website" as const }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description: input.description,
+      images: [image],
+    },
+  }
+}
+
+const FRENCH_MONTHS: Record<string, string> = {
+  jan: "01",
+  fév: "02",
+  fev: "02",
+  mar: "03",
+  avr: "04",
+  mai: "05",
+  juin: "06",
+  juil: "07",
+  aoû: "08",
+  aou: "08",
+  sep: "09",
+  oct: "10",
+  nov: "11",
+  déc: "12",
+  dec: "12",
+}
+
+/** "15 Fév 2026" → "2026-02-15". Returns undefined when the date cannot be read. */
+export function frenchDateToIso(date: string): string | undefined {
+  const match = date.trim().match(/^(\d{1,2})\s+([^\s.]+)\.?\s+(\d{4})$/)
+  if (!match) return undefined
+  const [, day, monthName, year] = match
+  const month = FRENCH_MONTHS[monthName.toLowerCase()] ?? FRENCH_MONTHS[monthName.toLowerCase().slice(0, 3)]
+  if (!month) return undefined
+  return `${year}-${month}-${day.padStart(2, "0")}`
+}
 
 export type ActivityRecord = {
   id: string
   slug: string
   title: string
+  seoTitle?: string
   shortDescription: string
   description?: string
   duration: string
@@ -47,6 +141,7 @@ function raidStartsAwayFromPickup(activity: ActivityRecord): boolean {
 }
 
 export function activitySeoTitle(activity: ActivityRecord): string {
+  if (activity.seoTitle) return activity.seoTitle
   const place = activity.startLocation
   if (!place) return activity.title
   if (activity.title.toLowerCase().includes(place.toLowerCase())) return activity.title
@@ -140,9 +235,15 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
+    "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}${SITE_LOGO}`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}${SITE_LOGO}`,
+      width: 1200,
+      height: 630,
+    },
     image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
     description:
       "Raid Atlas organise des raids quad et buggy au Maroc, au départ de Marrakech : désert d’Agafay, Atlas et circuits de plusieurs jours.",
@@ -155,8 +256,15 @@ export function organizationJsonLd() {
       addressLocality: "Marrakech",
       addressCountry: "MA",
     },
-    telephone: "+212601921044",
-    email: "contactraidatlas@gmail.com",
+    telephone: CONTACT.phoneTel,
+    email: CONTACT.email,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "reservations",
+      telephone: CONTACT.phoneTel,
+      email: CONTACT.email,
+      availableLanguage: ["French"],
+    },
   }
 }
 
@@ -164,10 +272,17 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: SITE_NAME,
     url: SITE_URL,
     inLanguage: "fr-FR",
+    publisher: { "@id": ORGANIZATION_ID },
   }
+}
+
+/** Serialize JSON-LD for a <script> tag; escapes "<" so content cannot close the tag. */
+export function jsonLdHtml(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c")
 }
 
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
@@ -190,18 +305,28 @@ export function touristTripJsonLd(activity: ActivityRecord) {
     name: activity.title,
     description: activity.shortDescription,
     url: absoluteUrl(activityPath(activity)),
-    image: activity.srcImage,
+    image: activity.srcImage ? [activity.srcImage] : [`${SITE_URL}${DEFAULT_OG_IMAGE}`],
+    inLanguage: "fr-FR",
     touristType: activity.type ? [`${activity.type} Morocco`] : ["Adventure travel"],
-    itinerary: (activity.program ?? []).map((day) => ({
-      "@type": "TouristDestination",
-      name: `${day.day} — ${day.title}`,
-      description: day.details?.join(" "),
-    })),
+    itinerary: {
+      "@type": "ItemList",
+      numberOfItems: (activity.program ?? []).length,
+      itemListElement: (activity.program ?? []).map((day, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "TouristAttraction",
+          name: `${day.day} — ${day.title}`,
+          description: day.details?.join(" "),
+        },
+      })),
+    },
     provider: {
-      "@type": "Organization",
+      "@type": "TravelAgency",
+      "@id": ORGANIZATION_ID,
       name: SITE_NAME,
       url: SITE_URL,
-      telephone: "+212601921044",
+      telephone: CONTACT.phoneTel,
     },
   }
 }
@@ -227,29 +352,42 @@ export function articleJsonLd(input: {
   description: string
   slug: string
   image: string
-  date?: string
+  datePublished?: string
+  dateModified?: string
   author?: string
+  section?: string
+  keywords?: string[]
 }) {
+  const url = absoluteUrl(`/blog/${input.slug}`)
+  const authorIsBrand = !input.author || input.author === SITE_NAME
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: input.title,
     description: input.description,
-    image: input.image,
-    author: {
-      "@type": "Organization",
-      name: input.author || SITE_NAME,
-    },
+    image: [input.image, socialImage(input.image)].filter((value, index, list) => list.indexOf(value) === index),
+    ...(input.datePublished ? { datePublished: input.datePublished } : {}),
+    ...(input.dateModified || input.datePublished
+      ? { dateModified: input.dateModified ?? input.datePublished }
+      : {}),
+    author: authorIsBrand
+      ? { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL }
+      : { "@type": "Person", name: input.author },
     publisher: {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: SITE_NAME,
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}${SITE_LOGO}`,
       },
     },
-    mainEntityOfPage: absoluteUrl(`/blog/${input.slug}`),
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    ...(input.section ? { articleSection: input.section } : {}),
+    ...(input.keywords?.length ? { keywords: input.keywords.join(", ") } : {}),
     inLanguage: "fr-FR",
+    isPartOf: { "@id": WEBSITE_ID },
   }
 }
 

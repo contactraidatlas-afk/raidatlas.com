@@ -7,8 +7,8 @@ import { Suspense } from "react"
 import Script from "next/script"
 import "./globals.css"
 import Footer from "@/components/footer"
-import { SITE_NAME, SITE_URL, SITE_LOGO, SITE_FAVICON, DEFAULT_OG_IMAGE, DEFAULT_OG_ALT, GOOGLE_ADS } from "@/lib/site"
-import { organizationJsonLd, websiteJsonLd } from "@/lib/seo"
+import { SITE_NAME, SITE_URL, SITE_LOCALE, SITE_FAVICON, DEFAULT_OG_IMAGE, DEFAULT_OG_ALT, GOOGLE_ADS } from "@/lib/site"
+import { jsonLdHtml, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Raid Atlas",
   },
   description:
-    "Raid Atlas organise des raids quad et buggy au départ de Marrakech. Désert d’Agafay, Atlas et circuits de plusieurs jours. Choisissez votre formule et demandez un devis.",
+    "Raids quad et buggy au départ de Marrakech : désert d’Agafay, Haut Atlas et circuits de 1 à 5 jours vers le sud marocain. Demandez votre devis.",
   applicationName: SITE_NAME,
   referrer: "origin-when-cross-origin",
   publisher: SITE_NAME,
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         type: "image/jpeg",
       },
     ],
-    locale: "fr_FR",
+    locale: SITE_LOCALE,
     type: "website",
   },
   twitter: {
@@ -67,10 +67,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: SITE_FAVICON, sizes: "any" },
-      { url: SITE_LOGO, type: "image/png" },
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
     shortcut: [SITE_FAVICON],
-    apple: [{ url: SITE_LOGO, type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   robots: {
     index: true,
@@ -83,9 +84,8 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  alternates: {
-    canonical: "/",
-  },
+  // No canonical here: it would be inherited by the 404 page and any page without its own.
+  // The homepage sets "/" in app/page.tsx.
   manifest: "/manifest.webmanifest",
 }
 
@@ -113,13 +113,13 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c"),
+            __html: jsonLdHtml(organizationJsonLd()),
           }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteJsonLd()).replace(/</g, "\\u003c"),
+            __html: jsonLdHtml(websiteJsonLd()),
           }}
         />
       </body>
