@@ -2,12 +2,14 @@ import { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Calendar, Clock, Tag, ArrowLeft, Share2 } from "lucide-react"
+import { Calendar, Clock, Tag, ArrowLeft } from "lucide-react"
 import { blogPosts } from "@/data/blog"
 import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
 import { Navigation } from "@/components/navigation"
+import { ShareButton } from "@/components/share-button"
 import {
+	absoluteUrl,
 	articleJsonLd,
 	breadcrumbJsonLd,
 	frenchDateToIso,
@@ -95,7 +97,7 @@ export default function BlogPostPage({ params }: Props) {
 				/>
 			))}
 			<Navigation />
-			<div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+			<main className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
 			{/* Hero Section */}
 			<section className="relative h-[500px] bg-black">
 				<Image
@@ -116,7 +118,7 @@ export default function BlogPostPage({ params }: Props) {
 							<span>Retour au blog</span>
 						</Link>
 						<div className="mb-4">
-							<span className="px-4 py-2 bg-[#b8860b] text-white text-sm font-semibold rounded-full">
+							<span className="px-4 py-2 bg-gold-ink text-white text-sm font-semibold rounded-full">
 								{post.category}
 							</span>
 						</div>
@@ -157,7 +159,7 @@ export default function BlogPostPage({ params }: Props) {
 						</div>
 
 						{/* Excerpt */}
-						<div className="bg-orange-50 border-l-4 border-[#b8860b] p-6 mb-12 rounded-r-lg">
+						<div className="bg-orange-50 border-l-4 border-gold-ink p-6 mb-12 rounded-r-lg">
 							<p className="text-lg text-gray-700 leading-relaxed italic">
 								{post.excerpt}
 							</p>
@@ -211,7 +213,7 @@ export default function BlogPostPage({ params }: Props) {
 										a: ({ href, children }) => (
 											<a
 												href={href}
-												className="text-[#b8860b] font-medium underline underline-offset-2 hover:text-[#9a7109]"
+												className="text-gold-ink font-medium underline underline-offset-2 hover:text-[#614806]"
 											>
 												{children}
 											</a>
@@ -225,7 +227,7 @@ export default function BlogPostPage({ params }: Props) {
 											<em className="italic text-gray-800">{children}</em>
 										),
 										blockquote: ({ children }) => (
-											<blockquote className="border-l-4 border-[#b8860b] pl-6 py-2 my-6 italic text-gray-700 bg-orange-50 rounded-r-lg">
+											<blockquote className="border-l-4 border-gold-ink pl-6 py-2 my-6 italic text-gray-700 bg-orange-50 rounded-r-lg">
 												{children}
 											</blockquote>
 										),
@@ -272,9 +274,7 @@ export default function BlogPostPage({ params }: Props) {
 									Partager cet article
 								</h3>
 								<div className="flex gap-3">
-									<button className="p-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-										<Share2 className="w-5 h-5" />
-									</button>
+									<ShareButton title={post.title} url={absoluteUrl(`/blog/${post.slug}`)} />
 								</div>
 							</div>
 						</div>
@@ -291,9 +291,9 @@ export default function BlogPostPage({ params }: Props) {
 								<Link
 									key={raid.id}
 									href={`/activities/${raid.slug ?? raid.id}`}
-									className="border border-gray-200 rounded-xl p-6 hover:border-[#b8860b] transition-colors"
+									className="border border-gray-200 rounded-xl p-6 hover:border-gold-ink transition-colors"
 								>
-									<p className="text-sm font-semibold text-[#b8860b] mb-2">
+									<p className="text-sm font-semibold text-gold-ink mb-2">
 										{raid.type} · {raid.duration}
 									</p>
 									<h3 className="text-lg font-bold mb-2">{raid.title}</h3>
@@ -328,10 +328,10 @@ export default function BlogPostPage({ params }: Props) {
 										/>
 									</div>
 									<div className="p-6">
-										<span className="text-xs font-semibold text-[#b8860b] mb-2 block">
+										<span className="text-xs font-semibold text-gold-ink mb-2 block">
 											{relatedPost.category}
 										</span>
-										<h3 className="text-lg font-bold mb-2 group-hover:text-[#b8860b] transition-colors line-clamp-2">
+										<h3 className="text-lg font-bold mb-2 group-hover:text-gold-ink transition-colors line-clamp-2">
 											{relatedPost.title}
 										</h3>
 										<p className="text-gray-600 text-sm line-clamp-2 mb-4">
@@ -352,7 +352,7 @@ export default function BlogPostPage({ params }: Props) {
 			)}
 
 			{/* CTA Section */}
-			<section className="py-16 bg-gradient-to-r from-[#b8860b] to-orange-500 text-white">
+			<section className="py-16 bg-gradient-to-r from-gold-ink to-orange-700 text-white">
 				<div className="container mx-auto px-4 text-center">
 					<h2 className="text-3xl md:text-4xl font-bold mb-6">
 						Prêt pour l'Aventure ?
@@ -364,20 +364,20 @@ export default function BlogPostPage({ params }: Props) {
 					<div className="flex flex-wrap gap-4 justify-center">
 						<Link
 							href="/activities"
-							className="px-8 py-4 bg-white text-[#b8860b] font-bold rounded-lg hover:bg-gray-100 transition-colors"
+							className="px-8 py-4 bg-white text-gold-ink font-bold rounded-lg hover:bg-gray-100 transition-colors"
 						>
 							Découvrir nos Raids
 						</Link>
 						<Link
 							href="/contact"
-							className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-[#b8860b] transition-colors"
+							className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-gold-ink transition-colors"
 						>
 							Nous Contacter
 						</Link>
 					</div>
 				</div>
 			</section>
-		</div>
+		</main>
 		</>
 	)
 }

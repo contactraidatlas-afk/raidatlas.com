@@ -11,10 +11,12 @@
   --card-foreground: #2d2d2d;
   --popover: #f0e4d0;
   --popover-foreground: #2d2d2d;
-  --primary: #a0722d;
+  --primary: #835a20;
   --primary-foreground: #f0e4d0;
   --secondary: #b8860b;
   --secondary-foreground: #1a1a1a;
+  /* Darker gold for text, and for backgrounds behind white text: #b8860b is too light for both (WCAG AA). */
+  --gold-ink: #806008;
   --muted: #e8d5b7;
   --muted-foreground: #5d4e37;
   --accent: #8b4513;
@@ -23,7 +25,7 @@
   --destructive-foreground: #f0e4d0;
   --border: #d4c4a8;
   --input: #f8f1e8;
-  --ring: rgba(160, 114, 45, 0.5);
+  --ring: rgba(131, 90, 32, 0.5);
   --chart-1: #a0722d;
   --chart-2: #b8860b;
   --chart-3: #8b4513;
@@ -32,12 +34,12 @@
   --radius: 0.5rem;
   --sidebar: #e8d5b7;
   --sidebar-foreground: #2d2d2d;
-  --sidebar-primary: #a0722d;
+  --sidebar-primary: #835a20;
   --sidebar-primary-foreground: #f0e4d0;
   --sidebar-accent: #8b4513;
   --sidebar-accent-foreground: #f0e4d0;
   --sidebar-border: #d4c4a8;
-  --sidebar-ring: rgba(160, 114, 45, 0.5);
+  --sidebar-ring: rgba(131, 90, 32, 0.5);
 }
 
 .dark {
@@ -90,6 +92,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-gold-ink: var(--gold-ink);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);

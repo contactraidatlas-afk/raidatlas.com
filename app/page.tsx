@@ -90,6 +90,7 @@ export default function HomePage() {
 	return (
 		<div className="min-h-screen">
 			<Navigation />
+			<main>
 
 			<section className="relative h-screen min-h-[640px] flex items-center justify-center overflow-hidden bg-[#1a1a1a]">
 				<HeroMedia />
@@ -136,7 +137,7 @@ export default function HomePage() {
 						<Button
 							size="lg"
 							variant="outline"
-							className="text-lg px-10 py-6 bg-[#25D366] hover:bg-[#1DA851] text-white border-[#25D366] hover:border-[#1DA851] shadow-2xl hover:shadow-[#25D366]/25 transition-all duration-300 hover:scale-105"
+							className="text-lg px-10 py-6 bg-[#15803d] hover:bg-[#166534] text-white border-[#15803d] hover:border-[#166534] shadow-2xl hover:shadow-[#25D366]/25 transition-all duration-300 hover:scale-105"
 							asChild
 						>
 							<Link href="https://wa.me/+212601921044">
@@ -252,7 +253,7 @@ export default function HomePage() {
 			<section className="py-20 bg-gradient-to-br from-muted/20 via-card/50 to-background relative">
 				<div className="container mx-auto px-4">
 					<div className="text-center mb-16">
-						<div className="inline-flex items-center space-x-2 bg-secondary/10 text-secondary rounded-full px-6 py-2 mb-6">
+						<div className="inline-flex items-center space-x-2 bg-secondary/10 text-gold-ink rounded-full px-6 py-2 mb-6">
 							<div className="w-2 h-2 bg-secondary rounded-full"></div>
 							<span className="text-sm font-medium uppercase tracking-wider">Découvrir Plus</span>
 						</div>
@@ -275,8 +276,8 @@ export default function HomePage() {
 			<section className="py-20 bg-gradient-to-br from-card/30 to-background relative overflow-hidden">
 				<div className="container mx-auto px-4 relative z-10">
 					<div className="text-center mb-16">
-						<div className="inline-flex items-center space-x-2 bg-[#b8860b]/10 text-[#b8860b] rounded-full px-6 py-2 mb-6">
-							<div className="w-2 h-2 bg-[#b8860b] rounded-full"></div>
+						<div className="inline-flex items-center space-x-2 bg-gold-ink/10 text-gold-ink rounded-full px-6 py-2 mb-6">
+							<div className="w-2 h-2 bg-gold-ink rounded-full"></div>
 							<span className="text-sm font-medium uppercase tracking-wider">Derniers Articles</span>
 						</div>
 						<h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
@@ -290,7 +291,7 @@ export default function HomePage() {
 					<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 						{blogPosts.slice(0, 3).map((post) => (
 							<Link key={post.id} href={`/blog/${post.slug}`}>
-								<Card className="group overflow-hidden hover:shadow-2xl hover:shadow-[#b8860b]/10 transition-all duration-500 h-full border-border/50 hover:border-[#b8860b]/20 bg-background/80 backdrop-blur-sm">
+								<Card className="group overflow-hidden hover:shadow-2xl hover:shadow-gold-ink/10 transition-all duration-500 h-full border-border/50 hover:border-gold-ink/20 bg-background/80 backdrop-blur-sm">
 									<div className="relative aspect-video overflow-hidden">
 										<Image
 											src={post.image}
@@ -301,7 +302,7 @@ export default function HomePage() {
 											sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
 										/>
 										<div className="absolute top-4 left-4">
-											<Badge className="bg-[#b8860b] text-white border-none">{post.category}</Badge>
+											<Badge className="bg-gold-ink text-white border-none">{post.category}</Badge>
 										</div>
 									</div>
 									<CardContent className="p-6">
@@ -315,13 +316,13 @@ export default function HomePage() {
 												<span>{post.readTime}</span>
 											</div>
 										</div>
-										<h3 className="text-xl font-bold mb-3 group-hover:text-[#b8860b] transition-colors duration-300 line-clamp-2">
+										<h3 className="text-xl font-bold mb-3 group-hover:text-gold-ink transition-colors duration-300 line-clamp-2">
 											{post.title}
 										</h3>
 										<p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-3">
 											{post.excerpt}
 										</p>
-										<div className="flex items-center text-[#b8860b] font-medium text-sm group-hover:translate-x-2 transition-transform duration-300">
+										<div className="flex items-center text-gold-ink font-medium text-sm group-hover:translate-x-2 transition-transform duration-300">
 											<span>Lire l'article</span>
 											<ArrowRight className="ml-2 h-4 w-4" />
 										</div>
@@ -333,7 +334,7 @@ export default function HomePage() {
 					<div className="text-center mt-12">
 						<Button
 							size="lg"
-							className="px-8 py-6 text-lg bg-[#b8860b] hover:bg-[#9a7109] shadow-xl hover:shadow-[#b8860b]/25 transition-all duration-300 hover:scale-105"
+							className="px-8 py-6 text-lg bg-gold-ink hover:bg-[#614806] shadow-xl hover:shadow-gold-ink/25 transition-all duration-300 hover:scale-105"
 							asChild
 						>
 							<Link href="/blog">
@@ -379,6 +380,8 @@ export default function HomePage() {
 					</div>
 				</div>
 			</section>
+			</main>
+
 			<StickyButtons />
 		</div>
 	)

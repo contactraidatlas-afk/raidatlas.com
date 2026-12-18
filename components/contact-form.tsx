@@ -175,7 +175,7 @@ export function ContactForm() {
               value={formData.countryCode}
               onValueChange={(value) => handleInputChange("countryCode", value)}
             >
-              <SelectTrigger className="w-[140px]">
+              <SelectTrigger className="w-[140px]" aria-label="Indicatif téléphonique du pays">
                 <SelectValue>
                   <div className="flex items-center gap-2">
                     <span className="text-xl">{countries.find(c => c.code === formData.countryCode)?.flag}</span>

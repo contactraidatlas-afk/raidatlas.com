@@ -27,11 +27,12 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen">
       <Navigation />
+      <main>
 
       {/* Enhanced Hero Section */}
       <motion.section
         className="relative py-32 bg-gradient-to-br from-primary/20 via-secondary/10 to-accent/15 overflow-hidden"
-        initial={{ opacity: 0, y: 40 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
       >
@@ -44,7 +45,7 @@ export default function AboutPage() {
 
         <div className="container mx-auto px-4 text-center relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
           >
@@ -56,7 +57,7 @@ export default function AboutPage() {
           
           <motion.h1 
             className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-foreground via-primary to-secondary bg-clip-text text-transparent"
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
           >
@@ -65,7 +66,7 @@ export default function AboutPage() {
           
           <motion.p 
             className="text-lg sm:text-xl lg:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed mb-12"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.8 }}
           >
@@ -77,7 +78,7 @@ export default function AboutPage() {
           {/* Stats */}
           <motion.div 
             className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ delay: 1, duration: 0.8 }}
           >
@@ -90,7 +91,7 @@ export default function AboutPage() {
               <motion.div
                 key={index}
                 className="text-center"
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.2 + index * 0.1, duration: 0.6 }}
               >
@@ -182,7 +183,6 @@ export default function AboutPage() {
                   height={500}
                   className="w-full h-96 object-cover"
                   loading="lazy"
-                  quality={90}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 <Badge className="absolute top-6 left-6 bg-primary/90 backdrop-blur-sm text-primary-foreground px-4 py-2 text-sm font-medium shadow-lg">
@@ -214,7 +214,7 @@ export default function AboutPage() {
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.8 }}
           >
-            <div className="inline-flex items-center space-x-2 bg-secondary/10 text-secondary rounded-full px-6 py-2 mb-6">
+            <div className="inline-flex items-center space-x-2 bg-secondary/10 text-gold-ink rounded-full px-6 py-2 mb-6">
               <Zap className="h-4 w-4" />
               <span className="text-sm font-medium uppercase tracking-wider">Nos Aventures</span>
             </div>
@@ -336,6 +336,8 @@ export default function AboutPage() {
           </motion.div>
         </div>
       </motion.section>
+
+      </main>
 
       <StickyButtons />
     </div>

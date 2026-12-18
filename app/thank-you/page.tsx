@@ -31,10 +31,11 @@ export default function BookingConfirmationPage() {
         <AdsInquiryConversion />
       </Suspense>
       <Navigation />
+      <main>
 
       <motion.div 
         className="container mx-auto px-4 py-24"
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
@@ -42,7 +43,7 @@ export default function BookingConfirmationPage() {
           {/* Enhanced Success Header */}
           <motion.div 
             className="text-center mb-12"
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 0.8 }}
           >
@@ -72,7 +73,7 @@ export default function BookingConfirmationPage() {
             {/* Main Confirmation Card */}
             <motion.div 
               className="lg:col-span-2"
-              initial={{ opacity: 0, x: -30 }}
+              initial={false}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
             >
@@ -114,7 +115,7 @@ export default function BookingConfirmationPage() {
                         <motion.div
                           key={index}
                           className="flex items-start space-x-4 p-4 rounded-lg bg-gradient-to-r from-card/50 to-muted/20 border border-border/30"
-                          initial={{ opacity: 0, y: 20 }}
+                          initial={false}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.6 + index * 0.1, duration: 0.6 }}
                         >
@@ -140,7 +141,7 @@ export default function BookingConfirmationPage() {
                   {/* Important Information */}
                   <motion.div 
                     className="bg-gradient-to-br from-primary/5 to-secondary/5 p-6 rounded-xl border border-primary/10 mb-8"
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.8, duration: 0.6 }}
                   >
@@ -168,7 +169,7 @@ export default function BookingConfirmationPage() {
                   {/* Action Buttons */}
                   <motion.div 
                     className="flex flex-col sm:flex-row gap-4"
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1, duration: 0.6 }}
                   >
@@ -201,7 +202,7 @@ export default function BookingConfirmationPage() {
             {/* Sidebar */}
             <motion.div 
               className="space-y-6"
-              initial={{ opacity: 0, x: 30 }}
+              initial={false}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
             >
@@ -217,7 +218,7 @@ export default function BookingConfirmationPage() {
                   </p>
                   <div className="space-y-3">
                     <Button 
-                      className="w-full bg-[#25D366] hover:bg-[#1DA851] text-white"
+                      className="w-full bg-[#15803d] hover:bg-[#166534] text-white"
                       asChild
                     >
                       <a href="https://wa.me/+212601921044" target="_blank" rel="noopener noreferrer">
@@ -270,6 +271,8 @@ export default function BookingConfirmationPage() {
           </div>
         </div>
       </motion.div>
+
+      </main>
 
       <StickyButtons />
     </div>

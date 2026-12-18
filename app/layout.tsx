@@ -2,12 +2,11 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { JetBrains_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
-import Script from "next/script"
 import "./globals.css"
 import Footer from "@/components/footer"
-import { SITE_NAME, SITE_URL, SITE_LOCALE, SITE_FAVICON, DEFAULT_OG_IMAGE, DEFAULT_OG_ALT, GOOGLE_ADS } from "@/lib/site"
+import { GoogleAdsTag } from "@/components/google-ads-tag"
+import { SITE_NAME, SITE_URL, SITE_LOCALE, SITE_FAVICON, DEFAULT_OG_IMAGE, DEFAULT_OG_ALT } from "@/lib/site"
 import { jsonLdHtml, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 
 const inter = Inter({
@@ -99,17 +98,7 @@ export default function RootLayout({
       <body className={`font-sans ${inter.variable} ${jetbrainsMono.variable}`}>
         <Suspense fallback={null}>{children}</Suspense>
         <Footer />
-        <Analytics />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS.id}`}
-          strategy="lazyOnload"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${GOOGLE_ADS.id}');`}
-        </Script>
+        <GoogleAdsTag />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

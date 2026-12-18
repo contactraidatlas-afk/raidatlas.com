@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen">
       <Navigation />
-      <section className="container mx-auto px-4 py-24 text-center">
+      <main className="container mx-auto px-4 py-24 text-center">
         <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-4">Erreur 404</p>
         <h1 className="text-4xl sm:text-5xl font-bold mb-6">Page introuvable</h1>
         <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-10">
@@ -20,7 +20,7 @@ export default function NotFound() {
             <Link href="/">Retour à l’accueil</Link>
           </Button>
         </div>
-      </section>
+      </main>
     </div>
   )
 }

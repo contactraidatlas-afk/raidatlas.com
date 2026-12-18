@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
+import { HERO_IMAGE } from "@/components/hero-media"
 import Link from "next/link"
 import { Calendar, Clock, Tag, ArrowRight } from "lucide-react"
 import type { BlogPost } from "@/types/blog"
@@ -23,15 +24,17 @@ export function BlogIndex({ posts }: { posts: BlogListItem[] }) {
 	return (
 		<>
 			<Navigation />
-			<div className="min-h-screen bg-[#f0e4d0]">
+			<main className="min-h-screen bg-[#f0e4d0]">
 			{/* Hero Section */}
 			<section className="relative h-[400px] md:h-[500px] flex items-center justify-center overflow-hidden">
 				{/* Background Image */}
 				<div className="absolute inset-0">
 					<Image
-						src="https://res.cloudinary.com/dyhu6lnqr/image/upload/v1772552536/1_pawkve.jpg"
-						alt="Blog Raid Atlas"
+						src={HERO_IMAGE.src}
+						alt={HERO_IMAGE.alt}
 						fill
+						sizes="100vw"
+						quality={HERO_IMAGE.quality}
 						className="object-cover"
 						priority
 					/>
@@ -59,7 +62,7 @@ export function BlogIndex({ posts }: { posts: BlogListItem[] }) {
 							onClick={() => setSelectedCategory('Tous les articles')}
 							className={`px-6 py-2 rounded-full font-medium transition-colors ${
 								selectedCategory === 'Tous les articles'
-									? 'bg-[#b8860b] text-white hover:bg-orange-700'
+									? 'bg-gold-ink text-white hover:bg-orange-700'
 									: 'bg-gray-100 text-gray-700 hover:bg-gray-200'
 							}`}
 						>
@@ -71,7 +74,7 @@ export function BlogIndex({ posts }: { posts: BlogListItem[] }) {
 								onClick={() => setSelectedCategory(category)}
 								className={`px-6 py-2 rounded-full font-medium transition-colors ${
 									selectedCategory === category
-										? 'bg-[#b8860b] text-white hover:bg-orange-700'
+										? 'bg-gold-ink text-white hover:bg-orange-700'
 										: 'bg-gray-100 text-gray-700 hover:bg-gray-200'
 								}`}
 							>
@@ -102,13 +105,13 @@ export function BlogIndex({ posts }: { posts: BlogListItem[] }) {
 										className="object-cover group-hover:scale-105 transition-transform duration-500"
 									/>
 									<div className="absolute top-4 left-4">
-										<span className="px-4 py-2 bg-[#b8860b] text-white text-sm font-semibold rounded-full">
+										<span className="px-4 py-2 bg-gold-ink text-white text-sm font-semibold rounded-full">
 											{posts[0].category}
 										</span>
 									</div>
 								</div>
 								<div className="p-8 flex flex-col justify-center">
-									<h3 className="text-3xl font-bold mb-4 group-hover:text-[#b8860b] transition-colors">
+									<h3 className="text-3xl font-bold mb-4 group-hover:text-gold-ink transition-colors">
 										{posts[0].title}
 									</h3>
 									<p className="text-gray-600 mb-6 text-lg leading-relaxed">
@@ -134,7 +137,7 @@ export function BlogIndex({ posts }: { posts: BlogListItem[] }) {
 											</span>
 										))}
 									</div>
-									<div className="flex items-center gap-2 text-[#b8860b] font-semibold group-hover:gap-4 transition-all">
+									<div className="flex items-center gap-2 text-gold-ink font-semibold group-hover:gap-4 transition-all">
 										<span>Lire l'article</span>
 										<ArrowRight className="w-5 h-5" />
 									</div>
@@ -166,13 +169,13 @@ export function BlogIndex({ posts }: { posts: BlogListItem[] }) {
 										className="object-cover group-hover:scale-110 transition-transform duration-500"
 									/>
 									<div className="absolute top-4 left-4">
-										<span className="px-3 py-1 bg-[#b8860b] text-white text-xs font-semibold rounded-full">
+										<span className="px-3 py-1 bg-gold-ink text-white text-xs font-semibold rounded-full">
 											{post.category}
 										</span>
 									</div>
 								</div>
 								<div className="p-6">
-									<h3 className="text-xl font-bold mb-3 group-hover:text-[#b8860b] transition-colors line-clamp-2">
+									<h3 className="text-xl font-bold mb-3 group-hover:text-gold-ink transition-colors line-clamp-2">
 										{post.title}
 									</h3>
 									<p className="text-gray-600 mb-4 line-clamp-3 text-sm leading-relaxed">
@@ -198,7 +201,7 @@ export function BlogIndex({ posts }: { posts: BlogListItem[] }) {
 											</span>
 										))}
 									</div>
-									<div className="flex items-center gap-2 text-[#b8860b] font-semibold text-sm group-hover:gap-3 transition-all">
+									<div className="flex items-center gap-2 text-gold-ink font-semibold text-sm group-hover:gap-3 transition-all">
 										<span>Lire la suite</span>
 										<ArrowRight className="w-4 h-4" />
 									</div>
@@ -235,7 +238,7 @@ export function BlogIndex({ posts }: { posts: BlogListItem[] }) {
 					</div>
 				</div>
 			</section>
-		</div>
+		</main>
 		</>
 	)
 }

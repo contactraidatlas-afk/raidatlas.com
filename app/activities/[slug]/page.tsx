@@ -121,11 +121,12 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
   return (
     <div className="min-h-screen">
       <Navigation />
+      <main>
 
       {/* Enhanced Hero Section */}
       <motion.section
         className="relative h-[60vh] md:h-[70vh] lg:h-[80vh] overflow-hidden"
-        initial={{ opacity: 0, scale: 1.1 }}
+        initial={false}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2 }}
       >
@@ -136,7 +137,6 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
           sizes="100vw"
           className="absolute inset-0 w-full h-full object-cover"
           priority
-          quality={95}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20" />
         
@@ -149,7 +149,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
         <div className="relative z-10 container mx-auto px-4 h-full flex items-end pb-16">
           <div className="text-white max-w-4xl">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.8 }}
               className="flex flex-wrap items-center gap-4 mb-6"
@@ -177,7 +177,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
             
             <motion.h1 
               className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7, duration: 0.8 }}
             >
@@ -186,7 +186,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
             
             <motion.p 
               className="text-lg sm:text-xl lg:text-2xl mb-8 leading-relaxed max-w-3xl opacity-90"
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.9, duration: 0.8 }}
             >
@@ -195,7 +195,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
             
             <motion.div 
               className="flex flex-col sm:flex-row items-start sm:items-center gap-6"
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.1, duration: 0.8 }}
             >
@@ -312,7 +312,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                           <div>
                             <p className="text-sm font-semibold text-primary uppercase tracking-wide">{day.day}</p>
-                            <h4 className="text-lg font-bold text-foreground mt-1">{day.title}</h4>
+                            <h3 className="text-lg font-bold text-foreground mt-1">{day.title}</h3>
                           </div>
                           <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                             <MapPin className="h-4 w-4" />
@@ -576,6 +576,8 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
       </div>
+
+      </main>
 
       <StickyButtons />
     </div>
