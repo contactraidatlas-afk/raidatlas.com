@@ -99,7 +99,7 @@ export default function HomePage() {
 					<div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-6 py-2 mb-8">
 						<div className="w-2 h-2 bg-primary rounded-full"></div>
 						<span className="text-sm font-medium tracking-wider uppercase">
-							Raids quad et buggy depuis Marrakech
+							Raid Atlas · Quad et buggy depuis Marrakech
 						</span>
 					</div>
 
@@ -114,7 +114,7 @@ export default function HomePage() {
 					</h1>
 
 					<p className="text-lg sm:text-xl lg:text-2xl mb-12 text-white/90 max-w-3xl mx-auto leading-relaxed">
-						Circuits d’une journée ou raids de plusieurs jours en quad et en buggy, au départ de Marrakech.
+						Raid Atlas organise des circuits d’une journée et des raids de plusieurs jours en quad et en buggy, au départ de Marrakech.
 						Désert d’Agafay, montagnes de l’Atlas, vallée du Drâa et dunes du sud — choisissez la durée et le
 						véhicule.
 					</p>

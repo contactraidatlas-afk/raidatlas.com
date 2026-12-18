@@ -5,6 +5,20 @@ import { SITE_LOGO, SITE_NAME, SITE_URL, SITE_LOCALE, DEFAULT_OG_IMAGE, DEFAULT_
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 export const WEBSITE_ID = `${SITE_URL}/#website`
 
+/**
+ * Other ways people write the brand. Google reads WebSite.alternateName for the site name
+ * shown in results, and "RaidAtlas" is also the name of an unrelated gaming-maps site,
+ * so the Moroccan variants help Google tell the two apart.
+ */
+const BRAND_ALTERNATE_NAMES = ["RaidAtlas", "Raid Atlas Maroc", "Raid Atlas Marrakech", "raidatlas.com"]
+
+/**
+ * The business's own profiles (Instagram, Facebook, TikTok, YouTube, Google Business Profile,
+ * TripAdvisor...). Listed in Organization.sameAs so Google ties them to the site.
+ * Only add profiles the business really owns.
+ */
+export const SOCIAL_PROFILES: string[] = []
+
 /** Google shows roughly 60 characters of a title; drop the brand suffix when it would be cut off. */
 const TITLE_MAX = 60
 export function withBrand(title: string): string {
@@ -237,7 +251,10 @@ export function organizationJsonLd() {
     "@type": "TravelAgency",
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
+    alternateName: BRAND_ALTERNATE_NAMES,
+    slogan: "Aventure & Sport",
     url: SITE_URL,
+    ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES } : {}),
     logo: {
       "@type": "ImageObject",
       url: `${SITE_URL}${SITE_LOGO}`,
@@ -274,6 +291,7 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     name: SITE_NAME,
+    alternateName: BRAND_ALTERNATE_NAMES,
     url: SITE_URL,
     inLanguage: "fr-FR",
     publisher: { "@id": ORGANIZATION_ID },
